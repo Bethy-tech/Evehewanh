@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "SheCanReach",
+    "slug": "shecanreach",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "shecanreach",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FAF8F5",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.shecanreach.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "SheCanReach uses the microphone only when you tap to record a voice question for Mimi."
+      }
+    },
+    "android": {
+      "package": "org.shecanreach.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#38234D",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#FAF8F5"
+        }
+      ],
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-audio",
+      "expo-document-picker"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
