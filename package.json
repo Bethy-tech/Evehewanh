@@ -1,0 +1,50 @@
+{
+  "name": "shecanreach",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SheCanReach — A safer path to trusted support. BRUH-Enat Women's Tech Innovation Hackathon 2026 Prototype.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "portfolio",
+    "creative-studio",
+    "nextjs",
+    "typescript",
+    "tailwindcss"
+  ],
+  "author": "Bethany Vance",
+  "license": "MIT",
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.10",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.83.0",
+    "next": "^16.4.6",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

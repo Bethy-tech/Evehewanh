@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #faf8f5;
+  --surface: #f4eff8;
+  --surface-elevated: #ffffff;
+  --ink: #27232c;
+  --ink-muted: #77717c;
+  --border: #e4dceb;
+  --plum: #38234d;
+  --violet: #74538f;
+  --lavender: #eee8f5;
+  --accent: #38234d;
+  --accent-hover: #533670;
+  --accent-soft: #eee8f5;
+  --sage: #3d6b5e;
+}
+
+.high-contrast {
+  --bg: #ffffff;
+  --surface: #f4f1f8;
+  --surface-elevated: #ffffff;
+  --ink: #120c18;
+  --ink-muted: #3b3344;
+  --border: #27232c;
+  --plum: #241236;
+  --violet: #4a2868;
+  --lavender: #e7ddf3;
+  --accent: #241236;
+  --accent-hover: #38234d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-plum: var(--plum);
+  --color-violet: var(--violet);
+  --color-lavender: var(--lavender);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-sage: var(--sage);
+
+  --font-sans: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", "Noto Sans Ethiopic", "Nyala", "Abyssinica SIL", sans-serif;
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Sans Ethiopic", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+html.large-text {
+  font-size: 112.5%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--plum);
+  color: #ffffff;
+}
+
+/* Subtle editorial paper grain */
+.editorial-grain {
+  background-image: radial-gradient(rgba(56, 35, 77, 0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.02);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.6s ease-in-out infinite;
+}
+
+html.reduce-motion,
+html.reduce-motion * {
+  scroll-behavior: auto !important;
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-pulse-soft {
+    animation: none;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
