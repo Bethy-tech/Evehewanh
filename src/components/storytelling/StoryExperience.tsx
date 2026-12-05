@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -540,20 +539,6 @@ export function StoryExperience() {
               </Button>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-ink-muted">
-              <Link href="/about" className="hover:text-plum transition-colors">
-                {t.footer.aboutLink}
-              </Link>
-              <Link href="/support" className="hover:text-plum transition-colors">
-                {t.footer.supportLink}
-              </Link>
-              <Link href="/navigator" className="hover:text-plum transition-colors">
-                {t.footer.navigatorLink}
-              </Link>
-              <Link href="/privacy" className="hover:text-plum transition-colors">
-                {t.footer.privacyLink}
-              </Link>
-            </div>
           </div>
         </Container>
       </section>

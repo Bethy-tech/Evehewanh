@@ -55,7 +55,7 @@ export function PrivacyCenterView() {
             <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-muted">
               <li>&bull; No user accounts, passwords, or survivor case profiles.</li>
               <li>&bull; No real names, phone numbers, email addresses, or home addresses.</li>
-              <li>&bull; No GPS location tracking, microphone access, or photo uploads.</li>
+              <li>&bull; No GPS tracking or analytics; voice/photo evidence controls are temporary and are not uploaded in the demo.</li>
               <li>&bull; No analytics trackers recording what you read or type.</li>
             </ul>
           </article>
@@ -67,6 +67,9 @@ export function PrivacyCenterView() {
             </div>
             <p className="mt-4 text-sm leading-relaxed text-ink-muted">
               Both the AI Support Navigator and the Confidential Reporting Demonstration run exclusively inside temporary React component memory in your browser tab. Refreshing, closing the tab, or clicking &ldquo;Clear&rdquo; discards the session without writing to a server or database.
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+              Browser local/session storage is used for preferences and PIN verification only. It is not encrypted cloud storage and can be inspected or cleared by someone with device access.
             </p>
           </article>
 
@@ -91,7 +94,7 @@ export function PrivacyCenterView() {
             <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-muted">
               <li>&bull; If safe, consider using private/incognito browsing—understanding it only avoids local history on that device, not network logs.</li>
               <li>&bull; Avoid typing real personal details into any prototype form or chat box.</li>
-              <li>&bull; Use the Quick Exit button if you need to switch away quickly, and remember it simply navigates to a neutral webpage.</li>
+              <li>&bull; Use Quick Exit to switch to the internal weather screen. It does not erase browser history, cache, network logs, or screenshots.</li>
             </ul>
           </article>
         </div>

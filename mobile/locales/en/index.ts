@@ -58,7 +58,7 @@ export const en: AppTranslations = {
     pinCreateButton: 'Save PIN & Continue',
     pinSkipButton: 'Continue without PIN',
     pinUnlockTitle: 'Unlock your private profile',
-    pinUnlockSubtitle: 'Enter your 4-digit PIN to access SheCanReach.',
+    pinUnlockSubtitle: 'Enter your 4-digit PIN to access EVE (ሄዋን).',
     pinIncorrectError: 'Incorrect PIN. Please try again.',
     pinForgotReset: 'Forgot PIN? Reset to a new anonymous profile',
     signInTitle: 'Account Sign-In (Optional)',
@@ -131,7 +131,7 @@ export const en: AppTranslations = {
       prefer_not_to_say: 'Prefer not to say',
     },
     step3Prompt: 'Where did it happen? (Optional)',
-    noGpsNotice: 'SheCanReach never collects GPS coordinates automatically.',
+    noGpsNotice: 'EVE (ሄዋን) never collects GPS coordinates automatically.',
     regionLabel: 'Ethiopian Region / City Admin',
     selectRegionPlaceholder: 'Choose a region',
     cityLabel: 'City or town (optional)',
@@ -292,7 +292,7 @@ export const en: AppTranslations = {
     reportsEmptyBody: 'Guided records you create in Report & Get Support appear privately here.',
     startReportCta: 'Start Report & Get Support',
     prototypeStatusNote:
-      'Status reflects real local events only. SheCanReach never fabricates progress or claims an external agency reviewed a local prototype record.',
+      'Status reflects real local events only. EVE (ሄዋን) never fabricates progress or claims an external agency reviewed a local prototype record.',
     statuses: {
       Submitted: 'Submitted (Local Prototype)',
       Received: 'Received',
@@ -329,7 +329,7 @@ export const en: AppTranslations = {
       'Tapping Exit in the top bar immediately replaces the screen with an ordinary Weather forecast view with zero confirmation prompt.',
     doubleTapTitle: '2. Double-Tap Anywhere Gesture',
     doubleTapBody:
-      'Two quick taps anywhere outside a text input trigger the same Weather screen. To return to SheCanReach discreetly, press and hold the city name header on the Weather screen for 2 seconds.',
+      'Two quick taps anywhere outside a text input trigger the Weather screen. Double-tap anywhere on the Weather screen to return to your PIN access flow.',
     limitationsTitle: 'Important Real-World Limitations',
     limitationsBullets: [
       'Quick Exit hides the app screen immediately, but does NOT erase phone app-switcher previews, system notifications, or third-party device monitoring software.',

@@ -1,33 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #faf8f5;
-  --surface: #f4eff8;
+  --bg: #ffffff;
+  --surface: #f2f9f5;
   --surface-elevated: #ffffff;
-  --ink: #27232c;
-  --ink-muted: #77717c;
-  --border: #e4dceb;
-  --plum: #38234d;
-  --violet: #74538f;
-  --lavender: #eee8f5;
-  --accent: #38234d;
-  --accent-hover: #533670;
-  --accent-soft: #eee8f5;
-  --sage: #3d6b5e;
+  --ink: #15221b;
+  --ink-muted: #5a6d62;
+  --border: #dbeae1;
+  --plum: #1e5e42;
+  --violet: #2e7d5b;
+  --lavender: #ebf7f0;
+  --accent: #1e5e42;
+  --accent-hover: #267350;
+  --accent-soft: #ebf7f0;
+  --sage: #1e6b4b;
 }
 
 .high-contrast {
   --bg: #ffffff;
-  --surface: #f4f1f8;
+  --surface: #edf7f1;
   --surface-elevated: #ffffff;
-  --ink: #120c18;
-  --ink-muted: #3b3344;
-  --border: #27232c;
-  --plum: #241236;
-  --violet: #4a2868;
-  --lavender: #e7ddf3;
-  --accent: #241236;
-  --accent-hover: #38234d;
+  --ink: #0c1711;
+  --ink-muted: #2d3e34;
+  --border: #15221b;
+  --plum: #14422e;
+  --violet: #1e5e42;
+  --lavender: #dcf2e5;
+  --accent: #14422e;
+  --accent-hover: #1e5e42;
 }
 
 @theme inline {

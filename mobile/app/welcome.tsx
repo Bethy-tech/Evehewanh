@@ -15,7 +15,7 @@ import { BrandLogo } from '@/components/common/BrandLogo';
 import { SafeTextInput } from '@/components/common/SafeTextInput';
 import { getScaledTextStyle, Palette, Radii, Shadows, Spacing } from '@/constants/theme';
 import { useAppState } from '@/hooks/useAppState';
-import { SUPPORTED_LANGUAGES } from '@/locales';
+import { LOCKED_ETHIOPIAN_LANGUAGES, SUPPORTED_LANGUAGES } from '@/locales';
 import { isSupabaseConfigured } from '@/services/support/supabaseClient';
 
 type EntryStep = 'landing' | 'pin_setup' | 'account_auth';
@@ -137,6 +137,14 @@ export default function WelcomeScreen() {
                   </Pressable>
                 );
               })}
+              {LOCKED_ETHIOPIAN_LANGUAGES.map((item) => (
+                <View key={item.code} style={styles.langPillLocked}>
+                  <Lock size={11} color={Palette.inkMuted} />
+                  <Text style={{ fontSize: 12, fontWeight: '600', color: Palette.inkMuted }}>
+                    {item.nativeName}
+                  </Text>
+                </View>
+              ))}
             </View>
           </View>
 
@@ -536,6 +544,18 @@ const styles = StyleSheet.create({
   langPillActive: {
     backgroundColor: Palette.plum,
     borderColor: Palette.plum,
+  },
+  langPillLocked: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderRadius: Radii.pill,
+    backgroundColor: Palette.creamWarm,
+    borderWidth: 1,
+    borderColor: Palette.border,
+    opacity: 0.72,
   },
   illustrationCard: {
     borderRadius: Radii.xl,

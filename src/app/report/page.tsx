@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ReportingDemoView } from "@/components/reporting/ReportingDemoView";
 
 export const metadata: Metadata = {
-  title: "Confidential Reporting Demonstration",
+  title: "Report and Support",
   description:
-    "Explore a consent-first confidential reporting prototype using fictional demonstration inputs with zero persistence.",
+    "A guided support-planning experience. EVE does not submit reports or contact services.",
 };
 
 export default function ReportPage() {

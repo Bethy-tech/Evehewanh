@@ -43,7 +43,7 @@ export const ETHIOPIAN_KNOWLEDGE_BASE: KnowledgeEntry[] = [
     },
     content: {
       am: 'ሪፖርት ማድረግ አንድ መንገድ ብቻ አይደለም። መጀመሪያ የሕክምና እንክብካቤ መውሰድ፣ ከአለኝታ (6388) ወይም ከEWLA (7711) ጋር በምስጢር መነጋገር፣ ወይም ወደ ሆስፒታል አንድ ማዕከል (One-Stop Centre — ለምሳሌ በአዲስ አበባ ጋንዲ መታሰቢያ፣ አዳማ ወይም ዲላ ሆስፒታል) መሄድ ይችላሉ። አንድ ማዕከላት ሕክምናን፣ ምክርን እና የፖሊስ/ሕግ አገልግሎትን በአንድ ቦታ ያገናኛሉ። ሕክምና ወይም ምክር መውሰድ ለፖሊስ ክስ እንዲያቀርቡ አያስገድድዎትም (ሆኖም ሕጻናትን በሚመለከቱ ጉዳዮች ላይ ልዩ የሕግ ግዴታ ሊኖር ይችላል)።',
-      en: 'Reporting in Ethiopia is not one single path. You can seek medical care or speak confidentially with Alegnta (6388) or EWLA (7711) before deciding on a police report. Hospital One-Stop Centres (such as Gandhi Memorial in Addis Ababa, Adama Hospital, and Dilla University Referral Hospital) provide medical treatment, counseling, and optional police/legal linkage under one roof. You can also report directly to a Police Women & Children Protection unit, or use SheCanReach’s guided prototype report tool to organize your support needs first.',
+      en: 'Reporting in Ethiopia is not one single path. You can seek medical care or speak confidentially with Alegnta (6388) or EWLA (7711) before deciding on a police report. Hospital One-Stop Centres (such as Gandhi Memorial in Addis Ababa, Adama Hospital, and Dilla University Referral Hospital) provide medical treatment, counseling, and optional police/legal linkage under one roof. You can also report directly to a Police Women & Children Protection unit, or use EVE (ሄዋን)’s guided prototype report tool to organize your support needs first.',
       om: 'Itoophiyaa keessatti gabaasuun karaa tokko qofa miti. Osoo poolisiitti hin himin dura yaala fayyaa fudhachuu, ykn Alegnta (6388) fi EWLA (7711) waliin iccitiin mari’achuu dandeessu. Giddugaloonni Tokkichaa Hospitaalaa (One-Stop Centres kan akka Gaandii Finfinnee, Adaamaa, fi Diillaa) yaala, gorsa fi walitti hidhamiinsa seeraa iddoo tokkotti kennu. Kutaan Eegumsa Dubartootaa fi Daa’immanii Poolisiis tajaajila kana ni kenna.',
     },
     keywords: [
@@ -94,16 +94,16 @@ export const ETHIOPIAN_KNOWLEDGE_BASE: KnowledgeEntry[] = [
       om: 'Erga Gabaasanii Booda Maaltu Ta’a?',
     },
     content: {
-      am: 'በSheCanReach መተግበሪያ ውስጥ የሚያስገቡት ሪፖርት በዚህ ስልክ ላይ ብቻ የሚቀመጥ የሙከራ መዝገብ ነው—በራሱ ወደ ፖሊስ ወይም ሆስፒታል አይላክም። በእውነተኛ የድጋፍ ማዕከል (እንደ 6388፣ 7711 ወይም ሆስፒታል አንድ ማዕከል) ሲገናኙ ግን፦ 1) ደህንነትዎ እና አፋጣኝ የሕክምና ፍላጎትዎ ይቀድማል፣ 2) ባለሙያው ምን ዓይነት ድጋፍ (ሕክምና፣ መጠለያ፣ ምክር ወይም ሕጋዊ እርምጃ) እንደሚፈልጉ ይጠይቅዎታል፣ 3) ያለ እርስዎ ፈቃድ ወደ ሌላ ድርጅት አይተላለፍም (ሕጻናትን ከሚመለከቱ የሕግ ግዴታዎች በስተቀር)።',
-      en: 'Important distinction: Reports submitted inside this SheCanReach prototype stay locally on your device to help you organize your needs—they are NOT automatically transmitted to Ethiopian police or hospitals. When you contact a real service (such as Alegnta 6388, EWLA 7711, AWSAD, or a Hospital One-Stop Centre): (1) immediate physical safety and medical stabilization come first; (2) staff explain free available options and ask what support you consent to; (3) if you open a formal police file, police record a statement and issue or coordinate medical documentation.',
-      om: 'Garaagarummaa barbaachisaa: Gabaasni appii SheCanReach kana keessatti galchitan bilbila keessan qofa irratti akka ragaatti taa’a malee ofumaan gara poolisii ykn hospitaalaa hin ergamu. Yeroo dhaabbata dhugaa (6388, 7711, AWSAD ykn One-Stop Centre) qunnamtan garuu: 1) nageenyaa fi yaalli dursa argata; 2) tajaajilawwan bilisaa jiran isiniif ibsamu; 3) fedhii keessan malee gara kutaa biraatti hin dabarfamtan.',
+      am: 'በEVE (ሄዋን) መተግበሪያ ውስጥ የሚያስገቡት ሪፖርት በዚህ ስልክ ላይ ብቻ የሚቀመጥ የሙከራ መዝገብ ነው—በራሱ ወደ ፖሊስ ወይም ሆስፒታል አይላክም። በእውነተኛ የድጋፍ ማዕከል (እንደ 6388፣ 7711 ወይም ሆስፒታል አንድ ማዕከል) ሲገናኙ ግን፦ 1) ደህንነትዎ እና አፋጣኝ የሕክምና ፍላጎትዎ ይቀድማል፣ 2) ባለሙያው ምን ዓይነት ድጋፍ (ሕክምና፣ መጠለያ፣ ምክር ወይም ሕጋዊ እርምጃ) እንደሚፈልጉ ይጠይቅዎታል፣ 3) ያለ እርስዎ ፈቃድ ወደ ሌላ ድርጅት አይተላለፍም (ሕጻናትን ከሚመለከቱ የሕግ ግዴታዎች በስተቀር)።',
+      en: 'Important distinction: Reports submitted inside this EVE (ሄዋን) prototype stay locally on your device to help you organize your needs—they are NOT automatically transmitted to Ethiopian police or hospitals. When you contact a real service (such as Alegnta 6388, EWLA 7711, AWSAD, or a Hospital One-Stop Centre): (1) immediate physical safety and medical stabilization come first; (2) staff explain free available options and ask what support you consent to; (3) if you open a formal police file, police record a statement and issue or coordinate medical documentation.',
+      om: 'Garaagarummaa barbaachisaa: Gabaasni appii EVE (ሄዋን) kana keessatti galchitan bilbila keessan qofa irratti akka ragaatti taa’a malee ofumaan gara poolisii ykn hospitaalaa hin ergamu. Yeroo dhaabbata dhugaa (6388, 7711, AWSAD ykn One-Stop Centre) qunnamtan garuu: 1) nageenyaa fi yaalli dursa argata; 2) tajaajilawwan bilisaa jiran isiniif ibsamu; 3) fedhii keessan malee gara kutaa biraatti hin dabarfamtan.',
     },
     keywords: [
       'after', 'happens', 'next', 'status', 'follow up', 'submitted',
       'በኋላ', 'ቀጥሎ', 'ሁኔታ', 'ሪፖርት ካደረግኩ',
       'booda', 'itti aansee', 'maaltu ta’a',
     ],
-    sourceName: 'SheCanReach & National GBV Case Management Guidelines',
+    sourceName: 'EVE (ሄዋን) & National GBV Case Management Guidelines',
     sourceUrl: 'https://ethiopia.unfpa.org/',
     lastVerifiedDate: '2026-12-02',
     recommendedRoutes: [
@@ -120,16 +120,16 @@ export const ETHIOPIAN_KNOWLEDGE_BASE: KnowledgeEntry[] = [
       om: 'Eenyummaa Koo Osoo Hin Ibsin Deeggarsa Argachuu Nan Danda’aa?',
     },
     content: {
-      am: 'አዎ። በSheCanReach መተግበሪያ ውስጥ በግል መለያ (ለምሳሌ User #4821) ኢሜይል ወይም ስልክ ቁጥር ሳይሰጡ መረጃ ማንበብና ሚሚን መጠየቅ ይችላሉ። እንዲሁም ወደ አለኝታ (6388)፣ 8335 ወይም EWLA (7711) ሲደውሉ መጀመሪያ ስምዎን ሳይናገሩ ስለ አማራጮችዎ እና ስለ ሚስጥራዊነት ገደቦች መጠየቅ ይችላሉ። የሆስፒታል ሕክምና ወይም የመጠለያ ምዝገባ ሲጀመር ግን ተቋማቱ መሰረታዊ የምዝገባ መረጃ ሊጠይቁ ይችላሉ።',
-      en: 'Yes. Inside SheCanReach you can browse all lessons, ask Mimi questions, and organize support preferences using an anonymous local profile (like User #4821) without an email or phone number. When calling national helplines such as Alegnta (6388), Mental Health Line (8335), or EWLA (7711), you can ask general questions and confirm confidentiality boundaries before sharing your full name. Note that in-person hospital intake, shelter admission, or formal court filings typically require basic identification.',
-      om: 'Eeyyee. Appii SheCanReach keessatti lakkoofsa iccitii dhuunfaa (akka User #4821) fayyadamuun email ykn lakkoofsa bilbilaa osoo hin kennin barnoota dubbisuu fi Mimi gaafachuu dandeessu. Bilbila gorsaa akka Alegnta (6388), 8335 ykn EWLA (7711) irrattis dursa maqaa keessan osoo hin himin gaaffii waliigalaa gaafachuu dandeessu.',
+      am: 'አዎ። በEVE (ሄዋን) መተግበሪያ ውስጥ በግል መለያ (ለምሳሌ User #4821) ኢሜይል ወይም ስልክ ቁጥር ሳይሰጡ መረጃ ማንበብና ሚሚን መጠየቅ ይችላሉ። እንዲሁም ወደ አለኝታ (6388)፣ 8335 ወይም EWLA (7711) ሲደውሉ መጀመሪያ ስምዎን ሳይናገሩ ስለ አማራጮችዎ እና ስለ ሚስጥራዊነት ገደቦች መጠየቅ ይችላሉ። የሆስፒታል ሕክምና ወይም የመጠለያ ምዝገባ ሲጀመር ግን ተቋማቱ መሰረታዊ የምዝገባ መረጃ ሊጠይቁ ይችላሉ።',
+      en: 'Yes. Inside EVE (ሄዋን) you can browse all lessons, ask Mimi questions, and organize support preferences using an anonymous local profile (like User #4821) without an email or phone number. When calling national helplines such as Alegnta (6388), Mental Health Line (8335), or EWLA (7711), you can ask general questions and confirm confidentiality boundaries before sharing your full name. Note that in-person hospital intake, shelter admission, or formal court filings typically require basic identification.',
+      om: 'Eeyyee. Appii EVE (ሄዋን) keessatti lakkoofsa iccitii dhuunfaa (akka User #4821) fayyadamuun email ykn lakkoofsa bilbilaa osoo hin kennin barnoota dubbisuu fi Mimi gaafachuu dandeessu. Bilbila gorsaa akka Alegnta (6388), 8335 ykn EWLA (7711) irrattis dursa maqaa keessan osoo hin himin gaaffii waliigalaa gaafachuu dandeessu.',
     },
     keywords: [
       'anonymous', 'private', 'privacy', 'without name', 'secret', 'confidential', 'pin',
       'ማንነት', 'ሚስጥር', 'በግል', 'ስም ሳልሰጥ',
       'iccitii', 'maqaa malee', 'dhuunfaa',
     ],
-    sourceName: 'SheCanReach Privacy Architecture & Helpline Guidance',
+    sourceName: 'EVE (ሄዋን) Privacy Architecture & Helpline Guidance',
     sourceUrl: 'https://www.stepsafe.org/get-help',
     lastVerifiedDate: '2026-12-02',
     recommendedRoutes: [
@@ -145,7 +145,7 @@ export const ETHIOPIAN_KNOWLEDGE_BASE: KnowledgeEntry[] = [
       om: 'Maal Akka Godhu Hin Beeku — Tarkaanfii Jalqabaa Tasgabbaa’aa',
     },
     content: {
-      am: 'ሁሉንም ነገር አሁን መወሰን አይጠበቅብዎትም፣ ጥፋተኛም አይደሉም። በሦስት ቀላል እርምጃዎች መጀመር ይችላሉ፦ 1) አሁን የአካል አደጋ ካለ ወደ ደህንነቱ የተጠበቀ ቦታ ይሂዱ ወይም 991 / 907 ይደውሉ። 2) በነጻና ያለ ፍርድ የሚያዳምጥ ሰው ከፈለጉ ወደ አለኝታ (6388) ወይም 8335 ይደውሉ። 3) የትኛውን ድጋፍ እንደሚፈልጉ ቀስ ብለው ለመለየት በSheCanReach ውስጥ «ሪፖርት እና ድጋፍ» ወይም «ተማር» ክፍሎችን ይመልከቱ።',
+      am: 'ሁሉንም ነገር አሁን መወሰን አይጠበቅብዎትም፣ ጥፋተኛም አይደሉም። በሦስት ቀላል እርምጃዎች መጀመር ይችላሉ፦ 1) አሁን የአካል አደጋ ካለ ወደ ደህንነቱ የተጠበቀ ቦታ ይሂዱ ወይም 991 / 907 ይደውሉ። 2) በነጻና ያለ ፍርድ የሚያዳምጥ ሰው ከፈለጉ ወደ አለኝታ (6388) ወይም 8335 ይደውሉ። 3) የትኛውን ድጋፍ እንደሚፈልጉ ቀስ ብለው ለመለየት በEVE (ሄዋን) ውስጥ «ሪፖርት እና ድጋፍ» ወይም «ተማር» ክፍሎችን ይመልከቱ።',
       en: "It is completely okay not to have everything figured out, and whatever happened is not your fault. You can take one small step at your own pace: (1) Check your immediate physical safety—if you are in danger right now, call 991 (Police) or 907 (Ambulance). (2) To talk calmly without judgment or pressure to file a police case, call Alegnta (6388) or the 24/7 line (8335). (3) Use the 'Learn & Understand' lessons or the step-by-step support guide here whenever you feel ready.",
       om: 'Waan hunda amma murteessuun isinirra hin jiru; badiin keessanis miti. Suuta tarkaanfii tokko fudhachuu dandeessu: 1) Nageenya qaamaa ammaa mirkaneessaa—balaa irra yoo jiraattan 991 ykn 907 bilbilaa. 2) Namni osoo hin murteessin isin dhaggeeffatu yoo barbaaddan Alegnta (6388) ykn 8335 bilbilaa. 3) Appii kana keessatti kutaa «Baradhu» ykn «Gabaasi» ilaaluun filannoowwan jiran tasgabbiin ilaalaa.',
     },
@@ -154,7 +154,7 @@ export const ETHIOPIAN_KNOWLEDGE_BASE: KnowledgeEntry[] = [
       'አላውቅም', 'ምራኝ', 'ከየት', 'ፈራሁ', 'እርዳኝ',
       'hin beeku', 'na gargaari', 'sodaadhe', 'qajeelchi',
     ],
-    sourceName: 'SheCanReach Survivor-Centred Guidance & Alegnta 6388',
+    sourceName: 'EVE (ሄዋን) Survivor-Centred Guidance & Alegnta 6388',
     sourceUrl: 'https://www.stepsafe.org/get-help',
     lastVerifiedDate: '2026-12-02',
     recommendedRoutes: [
@@ -205,7 +205,7 @@ export const ETHIOPIAN_KNOWLEDGE_BASE: KnowledgeEntry[] = [
       'ኦንላይን', 'ኢንተርኔት', 'ፎቶ', 'ስልክ', 'ማስፈራራት',
       'interneetii', 'suuraa', 'bilbila', 'doorsisa', 'dijitaalaa',
     ],
-    sourceName: 'SheCanReach Digital Safety & EWLA',
+    sourceName: 'EVE (ሄዋን) Digital Safety & EWLA',
     sourceUrl: 'https://ewla-et.org/',
     lastVerifiedDate: '2026-12-02',
     recommendedRoutes: [

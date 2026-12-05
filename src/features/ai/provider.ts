@@ -6,6 +6,7 @@ import type {
   NavigatorReference,
   SupportService,
 } from "@/types/shecanreach";
+import { LEARNING_TOPICS } from "@/data/learningContent";
 
 const PII_REGEX =
   /(\+?\d[\d\s\-().]{6,}\d|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|\bmy name is\b|\bi am called\b|ስሜ\s+\S+)/i;
@@ -185,12 +186,16 @@ const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
   },
 ];
 
-function findMatchingVerifiedSamples(
+function findMatchingDirectorySamples(
   query: string,
   services: SupportService[],
   language: LanguageCode
 ): string | null {
   const lower = query.toLowerCase();
+  if (!/\b(support|service|help|provider|organization|directory|clinic|legal aid|healthcare)\b/i.test(lower)) {
+    return null;
+  }
+
   const cities = Array.from(
     new Set(services.filter((s) => s.locationVerified && s.city).map((s) => s.city!.toLowerCase()))
   );
@@ -211,6 +216,24 @@ function findMatchingVerifiedSamples(
   return language === "am"
     ? `በፕሮቶታይፑ ውስጥ በ${cityMatches[0].city} የሚገኙ የናሙና ዝርዝሮች (ምናባዊ ናሙናዎች ብቻ)፡\n\n${names}\n\nእነዚህ የሃካቶን የናሙና መረጃዎች እንጂ እውነተኛ አገልግሎቶች አይደሉም።`
     : `Here are the fictional SAMPLE entries in our prototype directory tagged for ${cityMatches[0].city} (demonstration data only, not live services):\n\n${names}\n\nVisit the Support Directory to inspect their verification status and details.`;
+}
+
+function findLearningAnswer(query: string) {
+  const normalized = query.toLocaleLowerCase();
+  const matches = LEARNING_TOPICS.map((topic) => ({
+    topic,
+    score: topic.keywords.reduce(
+      (score, keyword) =>
+        normalized.includes(keyword.toLocaleLowerCase())
+          ? score + keyword.length
+          : score,
+      0
+    ),
+  }))
+    .filter((match) => match.score > 0)
+    .sort((left, right) => right.score - left.score);
+
+  return matches[0]?.topic;
 }
 
 export class LocalSafeNavigatorProvider implements AiNavigatorProvider {
@@ -249,7 +272,7 @@ export class LocalSafeNavigatorProvider implements AiNavigatorProvider {
       };
     }
 
-    const cityAnswer = findMatchingVerifiedSamples(trimmed, context.services, lang);
+    const cityAnswer = findMatchingDirectorySamples(trimmed, context.services, lang);
     if (cityAnswer) {
       return {
         piiDetected,
@@ -281,6 +304,21 @@ export class LocalSafeNavigatorProvider implements AiNavigatorProvider {
       };
     }
 
+    const learningAnswer = findLearningAnswer(trimmed);
+    if (learningAnswer) {
+      return {
+        piiDetected,
+        content: learningAnswer.answer,
+        references: [
+          {
+            id: `ref-learn-${learningAnswer.id}`,
+            label: lang === "am" ? "የመማሪያ ክፍሉን ይመልከቱ" : "Read this learning topic",
+            href: "/learn",
+          },
+        ],
+      };
+    }
+
     const matchedTopic = KNOWLEDGE_TOPICS.find((topic) => topic.keywords.test(trimmed));
     if (matchedTopic) {
       const localized = lang === "am" ? matchedTopic.am : matchedTopic.en;
@@ -295,18 +333,18 @@ export class LocalSafeNavigatorProvider implements AiNavigatorProvider {
       piiDetected,
       content:
         lang === "am"
-          ? "እርግጠኛ ሆኜ መረጃ መፍጠር ስለማልችል ይህን ጥያቄ በቀጥታ መመለስ አልችልም። እኔ ከተረጋገጠ የናሙና እውቀት ብቻ ነው የምመልሰው።\n\nስለሚገኙ የድጋፍ ዓይነቶች፣ ጓደኛን ስለመደገፍ፣ ስለ ሕግ ወይም የስነ-ልቦና ድጋፍ፣ ወይም ሪፖርት ላለማድረግ ስለሚቻልበት ሁኔታ መጠየቅ ይችላሉ።"
-          : "I want to be honest about what I know: I only answer from structured, approved prototype knowledge and do not invent provider details, phone numbers, or legal advice.\n\nI can help explain:\n• What kinds of support exist (healthcare, psychosocial, legal, protection, women's organizations)\n• How to support a friend without pressuring them\n• Your choices if you do not feel ready to report\n• How the Support Directory and privacy boundaries work",
+          ? "በEVE የአሁኑ የተፈቀደ የመማሪያ እና የድጋፍ ይዘት ውስጥ ለዚህ ጥያቄ የተረጋገጠ መልስ የለኝም፤ ስለዚህ መረጃ አልገምትም። ስለ GBV፣ ፈቃድ፣ የድጋፍ አማራጮች ወይም የዲጂታል ደህንነት ጠይቁ።"
+          : "I can't verify an answer to that question from EVE's current learning and support content, so I won't guess. I can explain GBV, consent, general support options, digital safety, or ways to support someone. The Support Directory contains demonstration entries, not live referrals.",
       references: [
         {
-          id: "ref-dir",
-          label: lang === "am" ? "የድጋፍ ማውጫን ይመልከቱ" : "Browse Support Directory",
-          href: "/support",
+          id: "ref-learn",
+          label: lang === "am" ? "የመማሪያ ክፍሎች" : "Browse learning topics",
+          href: "/learn",
         },
         {
-          id: "ref-priv",
-          label: lang === "am" ? "ግላዊነት እና ደህንነት" : "Privacy & Safety",
-          href: "/privacy",
+          id: "ref-dir",
+          label: lang === "am" ? "የናሙና ድጋፍ ማውጫ" : "View sample Support Directory",
+          href: "/support",
         },
       ],
     };

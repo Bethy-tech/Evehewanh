@@ -10,10 +10,11 @@ interface QuickExitButtonProps {
 }
 
 export function QuickExitButton({ className, compact = false }: QuickExitButtonProps) {
-  const { t } = useApp();
+  const { t, enterWeatherDisguise } = useApp();
 
   const handleQuickExit = () => {
-    window.location.replace("https://www.weather.com");
+    enterWeatherDisguise();
+    window.location.replace("/");
   };
 
   return (

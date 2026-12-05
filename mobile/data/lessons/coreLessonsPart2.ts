@@ -9,7 +9,7 @@ export const CORE_LESSONS_PART_2: Lesson[] = [
     accentTone: 'purple',
     readTimeMinutes: 3,
     lastVerifiedDate: '2026-12-02',
-    verifiedSource: 'EWLA & SheCanReach Digital Safety Guidance',
+    verifiedSource: 'EWLA & EVE (ሄዋን) Digital Safety Guidance',
     relatedServiceIds: ['ewla-hotline-7711', 'alegnta-6388'],
     content: {
       am: {

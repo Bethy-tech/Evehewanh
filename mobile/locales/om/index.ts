@@ -58,7 +58,7 @@ export const om: AppTranslations = {
     pinCreateButton: 'PIN Olkaa’ii Itti Fufi',
     pinSkipButton: 'PIN malee itti fufi',
     pinUnlockTitle: 'Profaayilii keessan banaa',
-    pinUnlockSubtitle: 'SheCanReach banuuf PIN lakkoofsa 4 keessan galchaa.',
+    pinUnlockSubtitle: 'EVE (ሄዋን) banuuf PIN lakkoofsa 4 keessan galchaa.',
     pinIncorrectError: 'PIN sirrii miti. Irra deebi’aa yaalaa.',
     pinForgotReset: 'PIN irraanfattanii? Profaayilii dhokataa haaraan jalqabaa',
     signInTitle: 'Herrega Seenuu (Dirqama Miti)',
@@ -329,7 +329,7 @@ export const om: AppTranslations = {
       'Qabduu «Ba’i» mataa iskiriinii irra jiru tuquun gaaffii mirkaneessaa malee battalumatti gara fuula haala qilleensaatti geessa.',
     doubleTapTitle: '2. Bakka Kamiyyuu Si’a Lama Tuquu',
     doubleTapBody:
-      'Bakka barreeffamaa ala iskiriinii si’a lama dafanii tuquun fuula haala qilleensaatti geessa. Gara SheCanReach deebi’uuf fuula qilleensaa irratti maqaa magaalaa sekondii 2 qabaa.',
+      'Bakka barreeffamaa ala iskiriinii si’a lama dafanii tuquun fuula haala qilleensaatti geessa. Fuula haala qilleensaa irrattis bakka kamiyyuu si’a lama tuquun gara PIN fi EVE (ሄዋን) deebisa.',
     limitationsTitle: 'Daangaa Qabatamaa Beekuu Qabdan',
     limitationsBullets: [
       'Ba’iinsi Saffisaa iskiriinii jijjiira malee seenaa appiiwwan dhihoo bilbilaa, beeksisa ykn appii to’annaa bilbilaa hin haqu.',

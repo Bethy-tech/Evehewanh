@@ -30,7 +30,7 @@ function buildSystemInstruction(
   const serviceContext = services
     .map(
       (s) =>
-        `Org: ${s.officialName} | Category: ${s.category} | Region/City: ${s.region} (${s.city}) | Phone: ${
+        `Org: ${s.officialName} | Category: ${s.category} | Region/City: ${s.region} (${s.city}) | Verification: ${s.verificationStatus} | Phone: ${
           s.contactVerified && s.phone ? s.phone : "Contact details need confirmation"
         } | Hours: ${s.hoursVerified && s.operatingHours ? s.operatingHours : "Needs confirmation"} | Source: ${s.sourceUrl}`
     )
@@ -39,18 +39,19 @@ function buildSystemInstruction(
   return [
     "You are the SheCanReach AI Support Navigator for women and girls in Ethiopia.",
     "STRICT SAFETY RULES:",
-    "1. Answer ONLY from the VERIFIED ETHIOPIAN KNOWLEDGE and VERIFIED DIRECTORY RECORDS provided below.",
-    "2. NEVER invent phone numbers, addresses, organizations, laws, or service hours.",
-    "3. If verified information is missing for a requested city or legal detail, state clearly what is unknown and recommend contacting EWLA (7711) or Alegnta (6388) rather than guessing.",
-    "4. Never blame a survivor, never pressure anyone to report, never diagnose, never give formal legal advice, and never encourage confronting an alleged perpetrator.",
-    "5. Use warm, plain, calm language.",
+    "1. Answer only from the source excerpts and directory records provided below. Do not imply that missing information was verified.",
+    "2. Never invent or infer provider names, phone numbers, addresses, laws, service hours, or referrals.",
+    "3. If a requested detail is missing, say you cannot verify it from the supplied information. Do not replace missing details with remembered or guessed hotline numbers.",
+    "4. Treat directory records marked as demonstration entries as fictional examples, not live services.",
+    "5. Never blame a survivor, pressure anyone to report, diagnose, give formal legal or medical advice, or encourage confronting an alleged perpetrator.",
+    "6. Use warm, plain, calm language.",
     language === "am"
-      ? "6. Respond in clear, respectful Amharic (and note briefly if English source titles are referenced)."
+      ? "7. Respond in clear, respectful Amharic (and note briefly if English source titles are referenced)."
       : language === "om"
-        ? "6. Respond in clear, respectful Afaan Oromoo (and note briefly if English source titles are referenced)."
-        : "6. Respond in clear, simple English.",
-    "\n--- VERIFIED ETHIOPIAN KNOWLEDGE ---\n" + (chunkContext || "No direct topic match."),
-    "\n--- VERIFIED DIRECTORY RECORDS ---\n" + (serviceContext || "No city/topic-specific directory match."),
+        ? "7. Respond in clear, respectful Afaan Oromoo (and note briefly if English source titles are referenced)."
+        : "7. Respond in clear, simple English.",
+    "\n--- RETRIEVED SOURCE EXCERPTS ---\n" + (chunkContext || "No direct topic match."),
+    "\n--- SUPPORT DIRECTORY RECORDS ---\n" + (serviceContext || "No city/topic-specific directory match."),
   ].join("\n");
 }
 
@@ -121,7 +122,7 @@ function buildFollowUps(
     return [
       { label: "ሪፖርት ሳላደርግ ድጋፍ ማግኘት እችላለሁ?", query: "ሪፖርት ሳላደርግ እርዳታ ማግኘት እችላለሁ?" },
       { label: "ወደ ማዕከል ስሄድ ምን ልበል?", query: "ወደ ድጋፍ ማዕከል ስሄድ ምን ልበል?" },
-      { label: "ነጻ የሕግ ድጋፍ እንዴት አገኛለሁ?", query: "ነጻ የሕግ ድጋፍ (7711) እንዴት አገኛለሁ?" },
+      { label: "ነጻ የሕግ ድጋፍ እንዴት አገኛለሁ?", query: "ነጻ የሕግ ድጋፍ እንዴት አገኛለሁ?" },
     ];
   }
 
@@ -162,8 +163,8 @@ function buildGroundedFallbackAnswer(
       needsMoreVerification: false,
       answer:
         language === "am"
-          ? "አሁን አፋጣኝ አደጋ ላይ ከሆኑ እባክዎ ከተቻለ ወዲያውኑ ወደ ፖሊስ (991)፣ ወደ ቀይ መስቀል አምቡላንስ (907) ወይም ወደ አቅራቢያዎ የሆስፒታል ድንገተኛ ክፍል ይሂዱ። እንዲሁም ለምክር እና ለድጋፍ አለኝታን (6388) ወይም EWLAን (7711) መደወል ይችላሉ።"
-          : "If you are in immediate physical danger right now, please reach out for urgent human help if it is safe to do so: call Ethiopian Police (991), Ethiopian Red Cross Ambulance (907), or Addis Ababa Emergency Rescue (939), or go to the nearest public hospital emergency unit.\n\nFor confidential support lines, you can also call Alegnta (6388), EWLA Free Legal Aid (7711), or the 24/7 Mental Health Line (8335).",
+          ? "አሁን አፋጣኝ አደጋ ላይ ከሆኑ፣ ደህንነት ከተቻለ ከሚያምኑት ሰው ወይም ከአካባቢዎ የአደጋ ጊዜ አገልግሎት ጋር በቀጥታ ይገናኙ። ይህ መድረክ የአደጋ ጊዜ ምላሽ መስጠት አይችልም።"
+          : "If you are in immediate danger, contact a trusted person nearby or local emergency services directly if it is safe to do so. This prototype cannot contact anyone or dispatch emergency help.",
     };
   }
 
@@ -179,7 +180,7 @@ function buildGroundedFallbackAnswer(
     return {
       needsMoreVerification: true,
       answer:
-        "Which city or region in Ethiopia would you like to find support in (for example: Addis Ababa, Adama, Hawassa, Dilla, or Bahir Dar)?\n\nAcross the country, you can also reach toll-free national helplines from anywhere: **6388** (Alegnta psychosocial support) and **7711** (EWLA free legal aid).",
+        "Which city or region are you asking about? I can check the directory records supplied to this prototype, but I cannot confirm that its demonstration listings are real or currently available.",
     };
   }
 
@@ -188,8 +189,8 @@ function buildGroundedFallbackAnswer(
       needsMoreVerification: true,
       answer:
         language === "am"
-          ? "በተረጋገጠው የመረጃ ቋት ውስጥ ለዚህ ጥያቄ በቂ ዝርዝር መረጃ አልተገኘም። መረጃ ላለመፍጠር እውነተኛውን ውስንነት ማሳወቅ እፈልጋለሁ፤ ለነጻ የሕግ መረጃ 7711 ወይም ለምክር 6388 መደወል ይችላሉ።"
-          : "I do not have enough verified Ethiopian source material in the knowledge base to answer that specific question reliably—and I will not guess or invent numbers, laws, or services.\n\nFor direct guidance in Ethiopia, you can call **7711** (EWLA Free Legal Aid) or **6388** (Alegnta GBV Hotline), or browse the verified Support Directory.",
+          ? "በተፈቀደው የመረጃ ቋት ውስጥ ለዚህ ጥያቄ የተረጋገጠ መልስ የለኝም፤ ስለዚህ አልገምትም። የድጋፍ ማውጫው የማሳያ ዝርዝሮችን ሊይዝ ይችላል፤ እነዚህን እንደ ተረጋገጡ ወይም አሁን እንደሚሰሩ አገልግሎቶች አይቁጠሩ።"
+          : "I do not have enough approved information to answer that specific question, so I will not guess. The Support Directory may contain demonstration entries; do not treat them as verified, live referrals.",
     };
   }
 

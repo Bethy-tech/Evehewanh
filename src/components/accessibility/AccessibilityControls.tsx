@@ -29,6 +29,9 @@ export function LanguageSelector({ className }: { className?: string }) {
   }, []);
 
   const currentLang = SUPPORTED_LANGUAGES.find((l) => l.code === language);
+  const availableLanguages = SUPPORTED_LANGUAGES.filter((lang) =>
+    ["en", "am", "om"].includes(lang.code)
+  );
 
   return (
     <div ref={containerRef} className={cn("relative", className)}>
@@ -54,7 +57,7 @@ export function LanguageSelector({ className }: { className?: string }) {
             {t.nav.languageLabel}
           </p>
           <div className="space-y-1">
-            {SUPPORTED_LANGUAGES.map((lang) => {
+            {availableLanguages.map((lang) => {
               const active = lang.code === language;
               return (
                 <button

@@ -29,7 +29,7 @@ import { SafeHeader } from '@/components/common/SafeHeader';
 import { SafeTextInput } from '@/components/common/SafeTextInput';
 import { getScaledTextStyle, Palette, Radii, Shadows, Spacing } from '@/constants/theme';
 import { useAppState } from '@/hooks/useAppState';
-import { SUPPORTED_LANGUAGES } from '@/locales';
+import { LOCKED_ETHIOPIAN_LANGUAGES, SUPPORTED_LANGUAGES } from '@/locales';
 import { isSupabaseConfigured } from '@/services/support/supabaseClient';
 import type { IncidentReport } from '@/types';
 
@@ -318,6 +318,14 @@ export default function ProfileScreen() {
                   </Pressable>
                 );
               })}
+              {LOCKED_ETHIOPIAN_LANGUAGES.map((opt) => (
+                <View key={opt.code} style={styles.choiceChipLocked}>
+                  <Lock size={11} color={Palette.inkMuted} />
+                  <Text style={{ fontSize: 12, fontWeight: '600', color: Palette.inkMuted }}>
+                    {opt.nativeName}
+                  </Text>
+                </View>
+              ))}
             </View>
           </View>
 
@@ -897,6 +905,18 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.sm,
     borderRadius: Radii.pill,
     backgroundColor: Palette.plum,
+  },
+  choiceChipLocked: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderRadius: Radii.pill,
+    backgroundColor: Palette.creamWarm,
+    borderWidth: 1,
+    borderColor: Palette.border,
+    opacity: 0.72,
   },
   deleteBtn: {
     flexDirection: 'row',

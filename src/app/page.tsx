@@ -1,5 +1,5 @@
-import { StoryExperience } from "@/components/storytelling/StoryExperience";
+import { EveHome } from "@/components/home/EveHome";
 
 export default function HomePage() {
-  return <StoryExperience />;
+  return <EveHome />;
 }

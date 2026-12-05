@@ -21,9 +21,9 @@ export const SUPPORTED_LANGUAGES: LanguageMetadata[] = [
     code: "om",
     nativeName: "Afaan Oromoo",
     englishName: "Afaan Oromoo",
-    status: "planned",
-    selectable: false,
-    note: "Architecture ready — translations pending community validation",
+    status: "available",
+    selectable: true,
+    note: "Available in Afaan Oromoo",
   },
   {
     code: "ti",
@@ -31,7 +31,23 @@ export const SUPPORTED_LANGUAGES: LanguageMetadata[] = [
     englishName: "Tigrinya",
     status: "planned",
     selectable: false,
-    note: "Architecture ready — translations pending community validation",
+    note: "Upcoming — locked until native review is complete",
+  },
+  {
+    code: "so",
+    nativeName: "Af-Soomaali",
+    englishName: "Somali",
+    status: "planned",
+    selectable: false,
+    note: "Upcoming — locked until native review is complete",
+  },
+  {
+    code: "sid",
+    nativeName: "Sidaamu Afoo",
+    englishName: "Sidama",
+    status: "planned",
+    selectable: false,
+    note: "Upcoming — locked until native review is complete",
   },
 ];
 

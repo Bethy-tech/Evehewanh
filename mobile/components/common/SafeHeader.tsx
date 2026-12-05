@@ -1,4 +1,4 @@
-import { Bell, ChevronLeft, Globe, LogOut } from 'lucide-react-native';
+import { Bell, ChevronLeft, Globe, Lock, LogOut } from 'lucide-react-native';
 import React, { useState } from 'react';
 import {
   Modal,
@@ -10,7 +10,7 @@ import {
 import { BrandLogo } from '@/components/common/BrandLogo';
 import { getScaledTextStyle, Palette, Radii, Shadows, Spacing } from '@/constants/theme';
 import { useAppState } from '@/hooks/useAppState';
-import { SUPPORTED_LANGUAGES } from '@/locales';
+import { LOCKED_ETHIOPIAN_LANGUAGES, SUPPORTED_LANGUAGES } from '@/locales';
 
 interface SafeHeaderProps {
   title?: string;
@@ -205,6 +205,31 @@ export function SafeHeader({
                 </Pressable>
               );
             })}
+
+            <Text
+              style={{
+                fontSize: 11,
+                fontWeight: '700',
+                color: Palette.inkMuted,
+                marginTop: Spacing.sm,
+                marginBottom: 2,
+              }}
+            >
+              Upcoming Ethiopian Languages (Locked)
+            </Text>
+            {LOCKED_ETHIOPIAN_LANGUAGES.map((item) => (
+              <View key={item.code} style={[styles.langOption, styles.langOptionLocked]}>
+                <View>
+                  <Text style={{ fontSize: 14, fontWeight: '600', color: Palette.inkMuted }}>
+                    {item.nativeName}
+                  </Text>
+                  <Text style={{ fontSize: 11, color: Palette.inkMuted }}>
+                    {item.englishName} • Upcoming
+                  </Text>
+                </View>
+                <Lock size={15} color={Palette.inkMuted} />
+              </View>
+            ))}
           </View>
         </Pressable>
       </Modal>
@@ -321,6 +346,10 @@ const styles = StyleSheet.create({
   langOptionActive: {
     backgroundColor: Palette.plum,
     borderColor: Palette.plum,
+  },
+  langOptionLocked: {
+    opacity: 0.65,
+    backgroundColor: Palette.creamWarm,
   },
   radioDot: {
     width: 18,

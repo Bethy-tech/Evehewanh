@@ -1,4 +1,16 @@
 import type { LanguageCode, ServiceCategory, VerificationStatus } from "@/types/shecanreach";
+import type {
+  GuidedSupportNeed,
+  IncidentCategory,
+  IncidentTimeframe,
+  SafetyStatus,
+  SupportNeed,
+} from "@/features/reporting/schema";
+
+interface ReportChoiceCopy {
+  label: string;
+  description: string;
+}
 
 export interface TranslationDictionary {
   brand: {
@@ -12,6 +24,8 @@ export interface TranslationDictionary {
     support: string;
     navigator: string;
     report: string;
+    learn: string;
+    profile: string;
     privacy: string;
     about: string;
     admin: string;
@@ -22,6 +36,19 @@ export interface TranslationDictionary {
     closeMenu: string;
     languageLabel: string;
     accessibilityLabel: string;
+  };
+  eveHome: {
+    profileLabel: string;
+    homeLabel: string;
+    subtitle: string;
+    reportTitle: string;
+    reportSubtitle: string;
+    talkTitle: string;
+    talkSubtitle: string;
+    learnTitle: string;
+    learnSubtitle: string;
+    emergencyBanner: string;
+    weatherHint: string;
   };
   accessibility: {
     title: string;
@@ -129,26 +156,91 @@ export interface TranslationDictionary {
     localModeBadge: string;
   };
   report: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    demoBanner: string;
     steps: string[];
-    step1Title: string;
-    step1Bullets: string[];
-    consentLabel: string;
-    step2Title: string;
-    step2Note: string;
-    step3Title: string;
-    step3Note: string;
-    step4Title: string;
-    step5Title: string;
-    step5Body: string;
-    step5Disclaimer: string;
+    progressLabel: string;
+    welcomeTitle: string;
+    welcomeBody: string;
+    privacyNote: string;
+    categoryQuestion: string;
+    categoryPrompt: string;
+    categories: Record<IncidentCategory, ReportChoiceCopy>;
+    categoryRequired: string;
+    timeQuestion: string;
+    timeframes: Record<IncidentTimeframe, string>;
+    timeRequired: string;
+    safetyQuestion: string;
+    safetyOptions: Record<SafetyStatus, string>;
+    safetyRequired: string;
+    safetyAlertTitle: string;
+    safetyAlertBody: string;
+    safetyOptionsNow: string;
+    supportQuestion: string;
+    supportPrompt: string;
+    supportOptions: Record<SupportNeed, string>;
+    supportRequired: string;
+    guidedTitle: string;
+    guidedQuestion: string;
+    guidedOptions: Record<GuidedSupportNeed, string>;
+    guidedRequired: string;
+    optionalSettings: string;
+    regionLabel: string;
+    regionNotSpecified: string;
+    languageLabel: string;
+    optionalNote: string;
+    notePrompt: string;
+    noteTooLong: string;
+    notePii: string;
+    photoDescriptionHint: string;
+    photoDescriptionTooLong: string;
+    photoDescriptionPii: string;
+    evidenceTitle: string;
+    evidenceDescription: string;
+    evidenceConsent: string;
+    photoLabel: string;
+    voiceLabel: string;
+    recordingStart: string;
+    recordingStop: string;
+    removeEvidence: string;
+    mediaUnavailable: string;
+    imageOnly: string;
+    evidenceConsentRequired: string;
+    microphoneDenied: string;
+    temporaryEvidence: string;
     back: string;
     next: string;
     cancel: string;
-    submitDemo: string;
+    reviewTitle: string;
+    reviewCategory: string;
+    reviewWhen: string;
+    reviewSafety: string;
+    reviewSupport: string;
+    reviewRegion: string;
+    reviewLanguage: string;
+    reviewNote: string;
+    reviewEvidence: string;
+    edit: string;
+    noSubmissionNotice: string;
+    seeSupport: string;
+    recommendationsTitle: string;
+    recommendationsIntro: string;
+    recommendationsLoading: string;
+    recommendationsError: string;
+    retry: string;
+    noMatches: string;
+    serviceProvided: string;
+    location: string;
+    locationNotVerified: string;
+    contact: string;
+    contactNotVerified: string;
+    hours: string;
+    hoursNotVerified: string;
+    eligibility: string;
+    officialWebsite: string;
+    source: string;
+    lastChecked: string;
+    urgentNextStep: string;
+    generalNextSteps: string;
+    learnMore: string;
     startOver: string;
   };
   privacy: {
@@ -171,26 +263,41 @@ export interface TranslationDictionary {
 
 export const EN_DICTIONARY: TranslationDictionary = {
   brand: {
-    name: "SheCanReach",
-    tagline: "A safer path to trusted support.",
+    name: "EVE (ሄዋን)",
+    tagline: "Your Rights. Your Choices. Your Support.",
     coreMessage: "You deserve to be heard. You deserve support. You deserve choices.",
-    prototypeBadge: "Hackathon Prototype • Demonstration Data Only",
+    prototypeBadge: "EVE (ሄዋን) • Ethiopia Support Prototype",
   },
   nav: {
-    home: "Story",
+    home: "Home",
     support: "Find Support",
-    navigator: "Navigator",
-    report: "Reporting Demo",
+    navigator: "Talk to Us",
+    report: "Report",
+    learn: "Learn",
+    profile: "Profile",
     privacy: "Privacy & Safety",
     about: "About",
     admin: "Admin Demo",
     quickExit: "Quick Exit",
-    quickExitHint: "Leaves this site immediately. Does not erase browser history.",
+    quickExitHint: "Switches immediately to the Weather screen. Does not erase browser history.",
     skipToContent: "Skip to main content",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     languageLabel: "Language",
     accessibilityLabel: "Accessibility options",
+  },
+  eveHome: {
+    profileLabel: "Profile",
+    homeLabel: "Home",
+    subtitle: "A peaceful, private space for Ethiopian women and girls to understand rights, report safely, and access support.",
+    reportTitle: "REPORT",
+    reportSubtitle: "Guided, consent-first reporting without forced personal details",
+    talkTitle: "TALK TO US",
+    talkSubtitle: "Private AI guidance and optional voice-note documentation",
+    learnTitle: "LEARN ABOUT GBV",
+    learnSubtitle: "Simple Ethiopian-context lessons on rights, consent, and support services",
+    emergencyBanner: "Urgent Ethiopian lines: Police 991 • Ambulance 907 • Alegnta 6388 • EWLA Legal Aid 7711",
+    weatherHint: "Double-tap anywhere outside text fields or click Quick Exit to switch back to Weather.",
   },
   accessibility: {
     title: "Reading & Comfort",
@@ -201,12 +308,12 @@ export const EN_DICTIONARY: TranslationDictionary = {
   },
   home: {
     chapter00: {
-      eyebrow: "SheCanReach • Ethiopia Support Navigation Prototype",
+      eyebrow: "EVE (ሄዋን) • Ethiopia Support Navigation Prototype",
       headline: "Sometimes, the hardest part is knowing where to turn.",
       subcopy:
         "When you need support, finding the right place to start shouldn't be another obstacle. Explore trusted options privately, at your own pace, without having to explain or disclose anything.",
       primaryCta: "Explore your options",
-      secondaryCta: "How SheCanReach works",
+      secondaryCta: "How EVE (ሄዋን) works",
       scrollCue: "Scroll to begin the story",
     },
     chapter01: {
@@ -251,7 +358,7 @@ export const EN_DICTIONARY: TranslationDictionary = {
       eyebrow: "Chapter 02 — A Different Kind of Support",
       headline: "One place to understand your options.",
       intro:
-        "Select any pillar below to see how SheCanReach supports choices without forcing disclosure.",
+        "Select any pillar below to see how EVE (ሄዋን) supports choices without forcing disclosure.",
       pillars: [
         {
           id: "find",
@@ -299,7 +406,7 @@ export const EN_DICTIONARY: TranslationDictionary = {
       eyebrow: "Chapter 03 — The Support Journey",
       headline: "Explore. Understand. Choose. Connect.",
       controlNote:
-        "You remain in complete control at every step. Using SheCanReach never automatically contacts authorities, organizations, or third parties.",
+        "You remain in complete control at every step. Using EVE (ሄዋን) never automatically contacts authorities, organizations, or third parties.",
       stages: [
         {
           step: "01",
@@ -339,7 +446,7 @@ export const EN_DICTIONARY: TranslationDictionary = {
       eyebrow: "Chapter 04 — A Safer Way to Begin",
       headline: "You choose what happens next.",
       intro:
-        "You are not required to have all the answers before reaching out for support. Every part of SheCanReach is shaped around dignity and restraint.",
+        "You are not required to have all the answers before reaching out for support. Every part of EVE (ሄዋን) is shaped around dignity and restraint.",
       commitments: [
         {
           title: "Explicit consent first",
@@ -431,38 +538,143 @@ export const EN_DICTIONARY: TranslationDictionary = {
     localModeBadge: "Local Safe Adapter • Zero External API Calls",
   },
   report: {
-    eyebrow: "Confidential Reporting Demonstration",
-    title: "Explore how consent-based reporting works—safely.",
-    subtitle:
-      "This multi-step walkthrough uses fictional example inputs only. Nothing is transmitted, saved to a server, or stored in browser storage.",
-    demoBanner:
-      "PROTOTYPE DEMONSTRATION ONLY: Do NOT enter real names, phone numbers, locations, or real incident details. Nothing submitted here reaches police, clinics, or support organizations.",
-    steps: ["Introduction", "Category", "General Info", "Review", "Complete"],
-    step1Title: "Before you explore this demonstration",
-    step1Bullets: [
-      "What it does: Shows how a calm, consent-first reporting flow can be structured without forcing unnecessary details.",
-      "What it requests: Only broad fictional demonstration categories, preferred support type, and region.",
-      "What it does NOT collect: Real names, phone numbers, emails, home addresses, photos, recordings, or real incident accounts.",
-      "Zero transmission: All demonstration inputs remain strictly in temporary page memory and are discarded on cancel, reset, or refresh.",
-    ],
-    consentLabel:
-      "I understand this is a fictional demonstration only, no real report will be submitted, and I will use non-identifying sample data only.",
-    step2Title: "Select a demonstration category",
-    step2Note:
-      "These are demonstration categories to illustrate the workflow—not a request to disclose a real experience.",
-    step3Title: "General, non-identifying demonstration details",
-    step3Note:
-      "Please select broad sample preferences. Never enter names, phone numbers, emails, or street addresses.",
-    step4Title: "Review your fictional demonstration summary",
-    step5Title: "Your demonstration is complete.",
-    step5Body:
-      "This screen demonstrates how a respectful confirmation state feels—giving clear next-step choices without pressure.",
-    step5Disclaimer: "No real report has been submitted, stored, or shared.",
+    steps: ["Welcome", "What happened?", "When & safety", "Support", "Review", "Next steps"],
+    progressLabel: "Step {current} of 6",
+    welcomeTitle: "You're not alone.",
+    welcomeBody: "Let's understand what happened and find the support you need.",
+    privacyNote:
+      "Your answers are not submitted or shared. EVE cannot contact services or send emergency help.",
+    categoryQuestion: "What happened to you?",
+    categoryPrompt: "Choose the options that feel closest. You do not need to describe details.",
+    categories: {
+      physical_violence: {
+        label: "Physical violence",
+        description: "Being hit, hurt, or physically restrained.",
+      },
+      emotional_abuse: {
+        label: "Psychological or emotional abuse",
+        description: "Threats, insults, control, or repeated humiliation.",
+      },
+      sexual_violence: {
+        label: "Sexual violence",
+        description: "Unwanted sexual contact, pressure, or activity.",
+      },
+      economic_abuse: {
+        label: "Economic abuse",
+        description: "Taking money, blocking work, or controlling resources.",
+      },
+      other: {
+        label: "Other",
+        description: "Something else, or choose this if none fit.",
+      },
+    },
+    categoryRequired: "Choose at least one option to continue.",
+    timeQuestion: "When did this happen?",
+    timeframes: {
+      today: "Today",
+      this_week: "This week",
+      this_month: "This month",
+      earlier: "Earlier",
+      unsure: "I'm not sure",
+    },
+    timeRequired: "Choose a timeframe, or select that you are not sure.",
+    safetyQuestion: "Are you safe right now?",
+    safetyOptions: {
+      safe: "Yes, I'm safe.",
+      need_help: "No, I need help.",
+      unsure: "I'm not sure.",
+    },
+    safetyRequired: "Choose an option to continue.",
+    safetyAlertTitle: "Your immediate safety comes first.",
+    safetyAlertBody:
+      "If you are in immediate danger, move toward a safer place if you can and contact someone you trust or a local emergency service. EVE cannot send help.",
+    safetyOptionsNow: "See support options now",
+    supportQuestion: "What kind of support would help you?",
+    supportPrompt: "Choose as many as you like. You can change these later.",
+    supportOptions: {
+      emotional: "Talk to someone / emotional support",
+      medical: "Medical support",
+      legal: "Legal information",
+      protection: "Protection and a safe place",
+      options: "Help understanding my options",
+      unsure: "I'm not sure. Guide me.",
+    },
+    supportRequired: "Choose at least one option.",
+    guidedTitle: "Let's narrow it down together.",
+    guidedQuestion: "What would feel most helpful right now?",
+    guidedOptions: {
+      emotional: "Someone to listen",
+      medical: "Health or medical care",
+      legal: "Understand my legal options",
+      protection: "A safer place",
+      options: "Explore my choices",
+    },
+    guidedRequired: "Choose what would feel most helpful.",
+    optionalSettings: "Optional: help find nearby support",
+    regionLabel: "Region",
+    regionNotSpecified: "Prefer not to say",
+    languageLabel: "Language for support",
+    optionalNote: "Optional note (you can skip this)",
+    notePrompt: "Only share what feels safe. Do not include names or contact details.",
+    noteTooLong: "Keep your optional note under 240 characters.",
+    notePii: "Please remove phone numbers, email addresses, or personal names.",
+    photoDescriptionHint: "Optional short description. Avoid names and contact details.",
+    photoDescriptionTooLong: "Keep the photo description under 120 characters.",
+    photoDescriptionPii: "Please remove phone numbers, email addresses, or personal names.",
+    evidenceTitle: "Optional photo or voice note",
+    evidenceDescription:
+      "You can skip this. Any preview or recording stays in this page and is not uploaded or saved.",
+    evidenceConsent: "I agree to add temporary evidence in this page.",
+    photoLabel: "Choose a photo",
+    voiceLabel: "Voice note",
+    recordingStart: "Start recording",
+    recordingStop: "Stop recording",
+    removeEvidence: "Remove",
+    mediaUnavailable: "Photo or voice recording is not available in this browser.",
+    imageOnly: "Please choose an image file.",
+    evidenceConsentRequired: "Consent is needed before adding a photo or recording.",
+    microphoneDenied: "Microphone permission was not granted or recording could not start.",
+    temporaryEvidence: "Evidence stays in this page only. It is not uploaded or saved.",
     back: "Back",
     next: "Continue",
-    cancel: "Cancel & clear",
-    submitDemo: "Complete demonstration",
-    startOver: "Start a new demonstration",
+    cancel: "Cancel and clear",
+    reviewTitle: "Review your answers",
+    reviewCategory: "What happened?",
+    reviewWhen: "When?",
+    reviewSafety: "Are you safe?",
+    reviewSupport: "Support you want",
+    reviewRegion: "Region",
+    reviewLanguage: "Language",
+    reviewNote: "Your note",
+    reviewEvidence: "Optional evidence",
+    edit: "Edit",
+    noSubmissionNotice:
+      "EVE does not currently submit reports. Continuing will not send or share your answers. The support directory loads separately; your answers are not included.",
+    seeSupport: "See relevant support",
+    recommendationsTitle: "Support and next steps",
+    recommendationsIntro:
+      "These options are matched to what you chose. Only directory records marked verified are shown; details can change, so confirm with the organization.",
+    recommendationsLoading: "Loading support options…",
+    recommendationsError: "Support options could not be loaded right now.",
+    retry: "Try again",
+    noMatches: "No verified matching service is listed for these choices right now.",
+    serviceProvided: "What they offer",
+    location: "Location",
+    locationNotVerified: "Location is not verified; contact the organization before visiting.",
+    contact: "Verified contact",
+    contactNotVerified: "No verified contact is available.",
+    hours: "Verified hours",
+    hoursNotVerified: "Hours are not verified. Please confirm before visiting.",
+    eligibility: "Who can access this service",
+    officialWebsite: "Official website",
+    source: "Source",
+    lastChecked: "Source checked",
+    urgentNextStep:
+      "If you are in immediate danger, seek a safer place if possible and contact someone you trust or a local emergency service. EVE cannot dispatch help.",
+    generalNextSteps:
+      "You can explore general information about rights and options without making a report.",
+    learnMore: "Learn about rights and options",
+    startOver: "Start over",
   },
   privacy: {
     eyebrow: "Privacy & Safety Center",
@@ -473,40 +685,55 @@ export const EN_DICTIONARY: TranslationDictionary = {
       "Leaving this page does not guarantee that your browsing activity has been erased. Browser history, device monitoring, network records, and other traces may still exist.",
   },
   footer: {
-    aboutLink: "About SheCanReach",
+    aboutLink: "About EVE (ሄዋን)",
     supportLink: "Find Support",
-    navigatorLink: "Support Navigator",
+    navigatorLink: "Talk to Us",
     privacyLink: "Privacy & Safety",
     accessibilityLink: "Accessibility & Inclusion",
     contactLink: "About the Project",
     adminLink: "Admin Demo",
     prototypeNote:
-      "BRUH-Enat Women's Tech Innovation Hackathon 2026 Prototype. Demonstration data only—not a live emergency service.",
+      "EVE (ሄዋን) Ethiopia Support Prototype. Demonstration data only—not a live emergency service.",
   },
 };
 
 export const AM_DICTIONARY: TranslationDictionary = {
   brand: {
-    name: "SheCanReach",
-    tagline: "ወደ ታማኝ ድጋፍ የሚወስድ ደህንነቱ የተጠበቀ መንገድ።",
+    name: "EVE (ሄዋን)",
+    tagline: "መብቶችዎ። ምርጫዎችዎ። ድጋፍዎ።",
     coreMessage: "መሰማት ይገባሻል። ድጋፍ ይገባሻል። ምርጫዎች ይገባሻል።",
-    prototypeBadge: "የሃካቶን ፕሮቶታይፕ • የናሙና መረጃ ብቻ (ያልተረጋገጠ ትርጉም)",
+    prototypeBadge: "EVE (ሄዋን) • የናሙና መረጃ ብቻ",
   },
   nav: {
-    home: "ታሪክ",
+    home: "መነሻ",
     support: "ድጋፍ ፈልግ",
-    navigator: "መሪ (AI)",
-    report: "የሪፖርት ናሙና",
+    navigator: "ያነጋግሩን",
+    report: "ሪፖርት",
+    learn: "ይማሩ",
+    profile: "መገለጫ",
     privacy: "ግላዊነት እና ደህንነት",
     about: "ስለ ፕሮጀክቱ",
     admin: "አስተዳዳሪ (ናሙና)",
     quickExit: "በፍጥነት ውጣ",
-    quickExitHint: "ገጹን ወዲያውኑ ይዘጋል፤ ነገር ግን የአሳሽ ታሪክን አያጠፋም።",
+    quickExitHint: "ወዲያውኑ ወደ አየር ሁኔታ ገጽ ይቀይራል፤ ነገር ግን የአሳሽ ታሪክን አያጠፋም።",
     skipToContent: "ወደ ዋናው ይዘት እለፍ",
     openMenu: "ዝርዝር ክፈት",
     closeMenu: "ዝርዝር ዝጋ",
     languageLabel: "ቋንቋ",
     accessibilityLabel: "የተደራሽነት አማራጮች",
+  },
+  eveHome: {
+    profileLabel: "መገለጫ",
+    homeLabel: "መነሻ",
+    subtitle: "በኢትዮጵያ ለሚገኙ ሴቶች እና ልጃገረዶች መብቶችን ለመረዳት፣ በደህና ሪፖርት ለማድረግ እና ድጋፍ ለማግኘት የተዘጋጀ ሰላማዊ ቦታ።",
+    reportTitle: "ሪፖርት (REPORT)",
+    reportSubtitle: "የግል መረጃ ሳይገደዱ በቀላል ደረጃ ሪፖርት ያድርጉ",
+    talkTitle: "ያነጋግሩን (TALK TO US)",
+    talkSubtitle: "የድምጽ ማስታወሻ እና ሚስጥራዊ የAI መመሪያ",
+    learnTitle: "ስለ GBV ይማሩ (LEARN ABOUT GBV)",
+    learnSubtitle: "በኢትዮጵያ ሁኔታ የተዘጋጁ የመብት፣ የፈቃድ እና የድጋፍ ትምህርቶች",
+    emergencyBanner: "አስቸኳይ መስመሮች፦ ፖሊስ 991 • አምቡላንስ 907 • አለኝታ 6388 • EWLA 7711",
+    weatherHint: "ከጽሑፍ መጻፊያ ውጪ ሁለት ጊዜ በመንካት ወይም «በፍጥነት ውጣ» በመጫን ወደ አየር ሁኔታ ገጽ ይመለሱ።",
   },
   accessibility: {
     title: "የንባብ እና ምቾት ማስተካከያ",
@@ -517,12 +744,12 @@ export const AM_DICTIONARY: TranslationDictionary = {
   },
   home: {
     chapter00: {
-      eyebrow: "SheCanReach • የኢትዮጵያ የድጋፍ መመሪያ ፕሮቶታይፕ",
+      eyebrow: "EVE (ሄዋን) • የኢትዮጵያ የድጋፍ መመሪያ ፕሮቶታይፕ",
       headline: "አንዳንድ ጊዜ፣ ከሁሉም በላይ ከባዱ ነገር ወዴት መሄድ እንዳለብን ማወቅ ነው።",
       subcopy:
         "ድጋፍ በሚያስፈልግበት ጊዜ ትክክለኛውን መነሻ ማግኘት ተጨማሪ እንቅፋት መሆን የለበትም። ያለ ጫና እና የግል መረጃ ሳይሰጡ አማራጮችን በግል ያስሱ።",
       primaryCta: "አማራጮችዎን ያስሱ",
-      secondaryCta: "SheCanReach እንዴት እንደሚሰራ",
+      secondaryCta: "EVE (ሄዋን) እንዴት እንደሚሰራ",
       scrollCue: "ታሪኩን ለመጀመር ወደ ታች ይውረዱ",
     },
     chapter01: {
@@ -566,7 +793,7 @@ export const AM_DICTIONARY: TranslationDictionary = {
     chapter02: {
       eyebrow: "ምዕራፍ 02 — የተለየ ዓይነት ድጋፍ",
       headline: "አማራጮችዎን ለመረዳት አንድ ቦታ።",
-      intro: "እያንዳንዱን ምሰሶ በመምረጥ SheCanReach እንዴት ያለ ጫና እንደሚያግዝ ይመልከቱ።",
+      intro: "እያንዳንዱን ምሰሶ በመምረጥ EVE (ሄዋን) እንዴት ያለ ጫና እንደሚያግዝ ይመልከቱ።",
       pillars: [
         {
           id: "find",
@@ -745,36 +972,111 @@ export const AM_DICTIONARY: TranslationDictionary = {
     localModeBadge: "በአሳሽ ውስጥ የሚሰራ • ወደ ውጭ API አይልክም",
   },
   report: {
-    eyebrow: "ሚስጥራዊ የሪፖርት ማሳያ (ናሙና)",
-    title: "በፍቃድ ላይ የተመሰረተ ሪፖርት እንዴት እንደሚሰራ በደህንነት ይመልከቱ።",
-    subtitle:
-      "ይህ ባለብዙ ደረጃ ማሳያ ምናባዊ የናሙና ግብዓቶችን ብቻ ይጠቀማል። ምንም መረጃ አይላክም ወይም አይቀመጥም።",
-    demoBanner:
-      "የፕሮቶታይፕ ማሳያ ብቻ፡ እውነተኛ ስም፣ ስልክ ቁጥር፣ አድራሻ ወይም እውነተኛ ታሪክ አያስገቡ።",
-    steps: ["መግቢያ", "ምድብ", "አጠቃላይ መረጃ", "ግምገማ", "ተጠናቋል"],
-    step1Title: "ይህን ማሳያ ከመጀመርዎ በፊት",
-    step1Bullets: [
-      "ምን ያደርጋል፡ ያለ ጫና በፍቃድ ላይ የተመሰረተ የሪፖርት ሂደት እንዴት እንደሚዋቀር ያሳያል።",
-      "ምን ይጠይቃል፡ ሰፋ ያሉ ምናባዊ ምድቦችን፣ የሚፈለግ የድጋፍ ዓይነት እና ክልልን ብቻ።",
-      "ምን አይሰበስብም፡ እውነተኛ ስም፣ ስልክ ቁጥር፣ ኢሜይል፣ አድራሻ፣ ፎቶ ወይም እውነተኛ ታሪክ።",
-      "ምንም መላክ የለም፡ ሁሉም ግብዓቶች በጊዜያዊ የገጽ ማህደረ ትውስታ ውስጥ ብቻ ይቆያሉ።",
-    ],
-    consentLabel:
-      "ይህ ምናባዊ ማሳያ ብቻ መሆኑን እና ምንም እውነተኛ ሪፖርት እንደማይላክ ተረድቻለሁ፤ የማያሳውቅ የናሙና መረጃ ብቻ እጠቀማለሁ።",
-    step2Title: "የማሳያ ምድብ ይምረጡ",
-    step2Note: "እነዚህ ሂደቱን ለማሳየት የተዘጋጁ የናሙና ምድቦች ናቸው እንጂ እውነተኛ ታሪክ መጠየቂያ አይደሉም።",
-    step3Title: "አጠቃላይ እና የማያሳውቁ የናሙና መረጃዎች",
-    step3Note: "እባክዎ ሰፋ ያሉ ምርጫዎችን ይምረጡ። ስም፣ ስልክ ቁጥር ወይም አድራሻ አያስገቡ።",
-    step4Title: "ምናባዊ የማሳያ ማጠቃለያዎን ይገምግሙ",
-    step5Title: "ማሳያዎ ተጠናቋል።",
-    step5Body:
-      "ይህ ገጽ ያለ ጫና ግልጽ ምርጫዎችን የሚሰጥ የተከበረ የማረጋገጫ ገጽ እንዴት እንደሚመስል ያሳያል።",
-    step5Disclaimer: "ምንም እውነተኛ ሪፖርት አልተላከም፣ አልተቀመጠም፣ ወይም አልተጋራም።",
+    steps: ["መጀመሪያ", "ምን ተፈጠረ?", "ጊዜ እና ደህንነት", "ድጋፍ", "ግምገማ", "ቀጣይ እርምጃ"],
+    progressLabel: "ደረጃ {current} ከ6",
+    welcomeTitle: "ብቻዎን አይደሉም።",
+    welcomeBody: "ምን እንደተፈጠረ እና ምን ድጋፍ እንደሚፈልጉ እንመልከት።",
+    privacyNote: "መልሶችዎ በዚህ ገጽ ላይ ብቻ ይቆያሉ፤ እንደ ሪፖርት አይላኩም። EVE አገልግሎቶችን ማግኘት ወይም አስቸኳይ እርዳታ መላክ አይችልም።",
+    categoryQuestion: "ምን ደረሰብዎ?",
+    categoryPrompt: "ከተሞክሮዎ ጋር የሚስማማውን ይምረጡ። ዝርዝር ማብራራት አያስፈልግም።",
+    categories: {
+      physical_violence: { label: "አካላዊ ጥቃት", description: "መመታት፣ መጎዳት ወይም በአካል መገደብ።" },
+      emotional_abuse: { label: "ስነ-ልቦናዊ ወይም ስሜታዊ ጥቃት", description: "ዛቻ፣ ስድብ፣ ቁጥጥር ወይም ተደጋጋሚ ማዋረድ።" },
+      sexual_violence: { label: "የጾታ ጥቃት", description: "ያልተፈለገ የጾታ ንክኪ፣ ግፊት ወይም ድርጊት።" },
+      economic_abuse: { label: "የኢኮኖሚ ጥቃት", description: "ገንዘብን መውሰድ፣ ሥራን መከልከል ወይም ሀብትን መቆጣጠር።" },
+      other: { label: "ሌላ", description: "ሌላ ነገር ከሆነ ወይም ሌሎቹ ካልተስማሙ ይምረጡ።" },
+    },
+    categoryRequired: "ለመቀጠል ቢያንስ አንድ ምርጫ ይምረጡ።",
+    timeQuestion: "ይህ መቼ ተፈጠረ?",
+    timeframes: { today: "ዛሬ", this_week: "በዚህ ሳምንት", this_month: "በዚህ ወር", earlier: "ከዚህ በፊት", unsure: "እርግጠኛ አይደለሁም" },
+    timeRequired: "ጊዜ ይምረጡ ወይም እርግጠኛ እንዳልሆኑ ይምረጡ።",
+    safetyQuestion: "አሁን ደህንነት ላይ ነዎት?",
+    safetyOptions: { safe: "አዎ፣ ደህና ነኝ።", need_help: "አይ፣ እርዳታ እፈልጋለሁ።", unsure: "እርግጠኛ አይደለሁም።" },
+    safetyRequired: "ለመቀጠል አንድ ምርጫ ይምረጡ።",
+    safetyAlertTitle: "የአሁኑ ደህንነትዎ ቅድሚያ ነው።",
+    safetyAlertBody: "አስቸኳይ አደጋ ካለ፣ ከቻሉ ወደ ደህንነት ወዳለበት ቦታ ይሂዱ እና የሚያምኑትን ሰው ወይም የአካባቢ የአደጋ ጊዜ አገልግሎትን ያግኙ። EVE እርዳታ መላክ አይችልም።",
+    safetyOptionsNow: "የድጋፍ አማራጮችን አሁን ይመልከቱ",
+    supportQuestion: "ምን ዓይነት ድጋፍ ይረዳዎታል?",
+    supportPrompt: "ከአንድ በላይ መምረጥ ይችላሉ። በኋላ መቀየር ይችላሉ።",
+    supportOptions: {
+      emotional: "ከሰው ጋር መነጋገር / ስሜታዊ ድጋፍ",
+      medical: "የሕክምና ድጋፍ",
+      legal: "የሕግ መረጃ",
+      protection: "ጥበቃ እና ደህንነቱ የተጠበቀ ቦታ",
+      options: "አማራጮቼን ለመረዳት እርዳታ",
+      unsure: "እርግጠኛ አይደለሁም። ምሩኝ።",
+    },
+    supportRequired: "ቢያንስ አንድ የድጋፍ አማራጭ ይምረጡ።",
+    guidedTitle: "በአንድነት እንጠብበው።",
+    guidedQuestion: "አሁን በጣም የሚረዳዎት ምንድን ነው?",
+    guidedOptions: {
+      emotional: "የሚያዳምጥዎት ሰው",
+      medical: "የጤና ወይም የሕክምና እንክብካቤ",
+      legal: "የሕግ አማራጮቼን መረዳት",
+      protection: "ደህንነቱ የተጠበቀ ቦታ",
+      options: "ምርጫዎቼን ማሰስ",
+    },
+    guidedRequired: "በጣም የሚረዳዎትን ይምረጡ።",
+    optionalSettings: "አማራጭ፦ በአቅራቢያ ያለ ድጋፍ ለማግኘት",
+    regionLabel: "ክልል",
+    regionNotSpecified: "መግለጽ አልፈልግም",
+    languageLabel: "የድጋፍ ቋንቋ",
+    optionalNote: "አማራጭ ማስታወሻ (መዝለል ይችላሉ)",
+    notePrompt: "ደህንነት የሚሰማዎትን ብቻ ይጻፉ። ስም ወይም የመገኛ መረጃ አያካትቱ።",
+    noteTooLong: "አማራጭ ማስታወሻዎ ከ240 ቁምፊ እንዳይበልጥ ያድርጉ።",
+    notePii: "እባክዎ ስልክ ቁጥር፣ ኢሜይል ወይም የግል ስም ያስወግዱ።",
+    photoDescriptionHint: "አጭር መግለጫ አማራጭ ነው። ስም እና የመገኛ መረጃ አያካትቱ።",
+    photoDescriptionTooLong: "የፎቶ መግለጫው ከ120 ቁምፊ እንዳይበልጥ ያድርጉ።",
+    photoDescriptionPii: "እባክዎ ስልክ ቁጥር፣ ኢሜይል ወይም የግል ስም ያስወግዱ።",
+    evidenceTitle: "አማራጭ ፎቶ ወይም የድምጽ ማስታወሻ",
+    evidenceDescription: "ይህን መዝለል ይችላሉ። ቅድመ እይታው ወይም ቅጂው በዚህ ገጽ ብቻ ይቆያል፤ አይላክም ወይም አይቀመጥም።",
+    evidenceConsent: "በዚህ ገጽ ውስጥ ጊዜያዊ ፎቶ ወይም ድምጽ ለመጨመር እስማማለሁ።",
+    photoLabel: "ፎቶ ይምረጡ",
+    voiceLabel: "የድምጽ ማስታወሻ",
+    recordingStart: "ቅጂ ጀምር",
+    recordingStop: "ቅጂ አቁም",
+    removeEvidence: "አስወግድ",
+    mediaUnavailable: "በዚህ አሳሽ ፎቶ ወይም ድምጽ መቅዳት አይቻልም።",
+    imageOnly: "እባክዎ የምስል ፋይል ይምረጡ።",
+    evidenceConsentRequired: "ፎቶ ወይም ቅጂ ከመጨመርዎ በፊት ፈቃድ ያስፈልጋል።",
+    microphoneDenied: "የማይክሮፎን ፈቃድ አልተሰጠም ወይም ቅጂው መጀመር አልቻለም።",
+    temporaryEvidence: "ማስረጃው በዚህ ገጽ ብቻ ይቆያል። አይላክም ወይም አይቀመጥም።",
     back: "ተመለስ",
     next: "ቀጥል",
     cancel: "ሰርዝ እና አጽዳ",
-    submitDemo: "ማሳያውን አጠናቅቅ",
-    startOver: "አዲስ ማሳያ ጀምር",
+    reviewTitle: "መልሶችዎን ይገምግሙ",
+    reviewCategory: "ምን ተፈጠረ?",
+    reviewWhen: "መቼ?",
+    reviewSafety: "ደህንነት ላይ ነዎት?",
+    reviewSupport: "የሚፈልጉት ድጋፍ",
+    reviewRegion: "ክልል",
+    reviewLanguage: "ቋንቋ",
+    reviewNote: "ማስታወሻዎ",
+    reviewEvidence: "አማራጭ ማስረጃ",
+    edit: "አስተካክል",
+    noSubmissionNotice: "EVE በአሁኑ ጊዜ ሪፖርት አይልክም። መቀጠል መልሶችዎን አይልክም ወይም አያጋራም። የድጋፍ ማውጫው በተለየ ሁኔታ ይጫናል፤ መልሶችዎ አይካተቱም።",
+    seeSupport: "ተዛማጅ ድጋፍ ይመልከቱ",
+    recommendationsTitle: "ድጋፍ እና ቀጣይ እርምጃዎች",
+    recommendationsIntro: "እነዚህ አማራጮች በመረጡት ላይ የተመሰረቱ ናቸው። በማውጫው ውስጥ እንደተረጋገጡ የተመለከቱ መዝገቦች ብቻ ይታያሉ፤ መረጃው ሊለወጥ ስለሚችል ከድርጅቱ ጋር ያረጋግጡ።",
+    recommendationsLoading: "የድጋፍ አማራጮችን በመጫን ላይ…",
+    recommendationsError: "የድጋፍ አማራጮችን አሁን መጫን አልተቻለም።",
+    retry: "እንደገና ሞክር",
+    noMatches: "አሁን ከምርጫዎችዎ ጋር የሚዛመድ የተረጋገጠ አገልግሎት አልተዘረዘረም።",
+    serviceProvided: "የሚሰጡት እርዳታ",
+    location: "አካባቢ",
+    locationNotVerified: "አካባቢው አልተረጋገጠም፤ ከመሄድዎ በፊት ድርጅቱን ያግኙ።",
+    contact: "የተረጋገጠ መገኛ",
+    contactNotVerified: "የተረጋገጠ የመገኛ መረጃ የለም።",
+    hours: "የተረጋገጠ የሥራ ሰዓት",
+    hoursNotVerified: "የሥራ ሰዓቱ አልተረጋገጠም። ከመሄድዎ በፊት ያረጋግጡ።",
+    eligibility: "ማን ሊጠቀም ይችላል",
+    officialWebsite: "ይፋዊ ድረ-ገጽ",
+    source: "ምንጭ",
+    lastChecked: "ምንጩ የተፈተሸበት ቀን",
+    urgentNextStep: "አስቸኳይ አደጋ ካለ፣ ከቻሉ ደህንነት ወዳለበት ቦታ ይሂዱ እና የሚያምኑትን ሰው ወይም የአካባቢ የአደጋ ጊዜ አገልግሎትን ያግኙ። EVE እርዳታ መላክ አይችልም።",
+    generalNextSteps: "ሪፖርት ሳያደርጉ ስለ መብቶችዎ እና አማራጮችዎ አጠቃላይ መረጃ ማንበብ ይችላሉ።",
+    learnMore: "ስለ መብቶች እና አማራጮች ይማሩ",
+    startOver: "እንደገና ጀምር",
   },
   privacy: {
     eyebrow: "የግላዊነት እና ደህንነት ማዕከል",
@@ -785,19 +1087,227 @@ export const AM_DICTIONARY: TranslationDictionary = {
       "ይህንን ገጽ መልቀቅ የአሰሳ እንቅስቃሴዎ መጥፋቱን አያረጋግጥም። የአሳሽ ታሪክ፣ የመሳሪያ ክትትል፣ የኔትወርክ መዝገቦች እና ሌሎች ምልክቶች አሁንም ሊኖሩ ይችላሉ።",
   },
   footer: {
-    aboutLink: "ስለ SheCanReach",
+    aboutLink: "ስለ EVE (ሄዋን)",
     supportLink: "ድጋፍ ፈልግ",
-    navigatorLink: "የድጋፍ መሪ",
+    navigatorLink: "ያነጋግሩን",
     privacyLink: "ግላዊነት እና ደህንነት",
     accessibilityLink: "ተደራሽነት እና አካታችነት",
     contactLink: "ስለ ፕሮጀክቱ",
     adminLink: "አስተዳዳሪ (ናሙና)",
     prototypeNote:
-      "የBRUH-Enat Hackathon 2026 ፕሮቶታይፕ። የናሙና መረጃ ብቻ — እውነተኛ የአደጋ ጊዜ አገልግሎት አይደለም።",
+      "EVE (ሄዋን) የኢትዮጵያ የድጋፍ ፕሮቶታይፕ። የናሙና መረጃ ብቻ — እውነተኛ የአደጋ ጊዜ አገልግሎት አይደለም።",
+  },
+};
+
+export const OM_DICTIONARY: TranslationDictionary = {
+  ...EN_DICTIONARY,
+  brand: {
+    name: "EVE (ሄዋን)",
+    tagline: "Mirga Keessan. Filannoo Keessan. Deeggarsa Keessan.",
+    coreMessage: "Dhageeffatamuun isiniif mala. Deeggarsi isiniif mala. Filannoon isiniif mala.",
+    prototypeBadge: "EVE (ሄዋን) • Qophii Deeggarsa Itoophiyaa",
+  },
+  nav: {
+    home: "Manneen",
+    support: "Deeggarsa Barbaadi",
+    navigator: "Nu Qunnamaa",
+    report: "Gabaasa",
+    learn: "Baradhu",
+    profile: "Eenyummaa",
+    privacy: "Iccitii fi Nageenya",
+    about: "Waa'ee EVE",
+    admin: "Bulchiinsa (Fakkeenya)",
+    quickExit: "Ba'iinsa Saffisaa",
+    quickExitHint: "Battalumatti gara fuula haala qilleensaatti jijjiira; seenaa biraawuzarii hin haqu.",
+    skipToContent: "Gara qabiyyee guddaatti darbi",
+    openMenu: "Baafata bani",
+    closeMenu: "Baafata cufi",
+    languageLabel: "Afaan",
+    accessibilityLabel: "Filannoo salphina itti fayyadamaa",
+  },
+  eveHome: {
+    profileLabel: "Eenyummaa",
+    homeLabel: "Manneen",
+    subtitle: "Dubartootaa fi shamarran Itoophiyaatiif iddoo nagaa fi iccitii mirga isaanii itti baratan, gabaasanii fi deeggarsa argatan.",
+    reportTitle: "GABAASA (REPORT)",
+    reportSubtitle: "Odeeffannoo dhuunfaa osoo hin dirqamin gabaasa salphaa galchaa",
+    talkTitle: "NU QUNNAMAA (TALK TO US)",
+    talkSubtitle: "Gorsa AI iccitii fi waraabbii sagalee fedhiidhaan",
+    learnTitle: "WAA'EE GBV BARADHAA",
+    learnSubtitle: "Barnoota gabaabaa haala Itoophiyaa irratti hundaa'e waa'ee mirgaa fi deeggarsaa",
+    emergencyBanner: "Sararoota hatattamaa: Poolisii 991 • Ambulaansii 907 • Alegnta 6388 • EWLA 7711",
+    weatherHint: "Bakka barreeffamaa ala si'a lama tuquun ykn Ba'iinsa Saffisaa cuqaasuun gara haala qilleensaatti deebi'aa.",
+  },
+  accessibility: {
+    title: "Qindaa'ina Dubbisaafi Mijataa",
+    reducedMotion: "Sochii hir'isi",
+    highContrast: "Ifa cimaa",
+    largeText: "Barreeffama guddaa",
+    amharicNotice: "Afaan Oromoo, Amaaraa fi Ingilizii qophii dha.",
+  },
+  support: {
+    ...EN_DICTIONARY.support,
+    eyebrow: "Tarree Dhaabbilee Deeggarsaa",
+    title: "Karaa deeggarsa amansiisaa argadhaa.",
+    subtitle: "Tajaajiloota deeggarsa Itoophiyaa mirkaneeffamanii fi fakkeenyaa barbaadaa.",
+    searchPlaceholder: "Maqaa tajaajilaa ykn magaalaan barbaadi...",
+    allCategories: "Ramaddii hunda",
+    allLocations: "Bakka hunda",
+    allStatuses: "Haala hunda",
+    viewDetails: "Bal'inaan ilaali",
+    closeDetails: "Cufi",
+    resetFilters: "Haqi",
+    categories: {
+      legal: "Deeggarsa Seeraa",
+      healthcare: "Yaala Fayyaa",
+      psychosocial: "Deeggarsa Xiinsammuu",
+      protection: "Eegumsaa fi Mana Jireenyaa",
+      "womens-org": "Dhaabbilee Dubartootaa",
+    },
+    statuses: {
+      verified_sample: "Fakkeenya Mirkanaa'e",
+      pending_verification: "Mirkaneessa Eegaa Jira",
+      demo_placeholder: "Fakkeenya Agarsiisaa",
+    },
+  },
+  navigator: {
+    ...EN_DICTIONARY.navigator,
+    eyebrow: "Gargaaraa AI EVE • Iccitii Qabu",
+    title: "Gaaffii gaafachuuf fi filannoo keessan hubachuuf iddoo tasgabbaa'aa.",
+    subtitle: "Waa'ee gosa deeggarsaa, akkamitti hiriyaa gargaaruu fi yoo gabaasuuf qophii hin taane maal akka jiru gaafadhaa.",
+    browseDirectory: "Tarree Deeggarsaa Ilaali",
+    clearChat: "Haasa'a haqi",
+    inputPlaceholder: "Gaaffii waliigalaa waa'ee mirgaa ykn deeggarsaa gaafadhaa...",
+    send: "Gaafadhu",
+    suggestedLabel: "Gaaffilee jalqabaa",
+    welcomeMessage: "Baga nagaan dhuftan. Odeeffannoo dhuunfaa kennuun isinirra hin jiru. Waa'ee deeggarsaa isiniif ibsuu fi gara tarree deeggarsaatti isin qajeelchuu nan danda'a.",
+  },
+  report: {
+    steps: ["Jalqabi", "Maal ta'e?", "Yoom fi nageenya", "Deeggarsa", "Irra deebi'ii ilaali", "Itti aansuun"],
+    progressLabel: "Sadarkaa {current} keessaa 6",
+    welcomeTitle: "Kophaa keessan miti.",
+    welcomeBody: "Maal akka ta'e haa hubannu; deeggarsa isin barbaachisu haa barbaannu.",
+    privacyNote: "Deebiin keessan fuula kana qofa keessa hafa; akka gabaasaatti hin ergamu. EVE tajaajila qunnamuu yookaan gargaarsa hatattamaa erguu hin danda'u.",
+    categoryQuestion: "Maal isin mudate?",
+    categoryPrompt: "Waan isinitti dhihoo ta'e filadhaa. Bal'inaan ibsuun hin barbaachisu.",
+    categories: {
+      physical_violence: { label: "Miidhaa qaamaa", description: "Dha'amu, miidhamuu yookaan qaamaan daangeffamuu." },
+      emotional_abuse: { label: "Miidhaa sammuu yookaan miiraa", description: "Doorsisa, arrabsoo, to'annoo yookaan salphisuun irra deddeebi'uu." },
+      sexual_violence: { label: "Miidhaa saalaa", description: "Tuqaa, dhiibbaa yookaan gocha saalaa hin barbaadamne." },
+      economic_abuse: { label: "Miidhaa dinagdee", description: "Maallaqa fudhachuu, hojii dhorkuu yookaan qabeenya to'achuu." },
+      other: { label: "Kan biraa", description: "Waan biraa yookaan filannoowwan biroo hin ta'u taanaan filadhaa." },
+    },
+    categoryRequired: "Itti fufuuf yoo xiqqaate filannoo tokko filadhaa.",
+    timeQuestion: "Kun yoom ta'e?",
+    timeframes: { today: "Har'a", this_week: "Torban kana", this_month: "Ji'a kana", earlier: "Kana dura", unsure: "Hin mirkaneeffadhu" },
+    timeRequired: "Yeroo filadhaa yookaan hin mirkaneeffanne filadhaa.",
+    safetyQuestion: "Amma nageenya qabduu?",
+    safetyOptions: { safe: "Eeyyee, nageenya qaba.", need_help: "Lakki, gargaarsa nan barbaada.", unsure: "Hin mirkaneeffadhu." },
+    safetyRequired: "Itti fufuuf filannoo tokko filadhaa.",
+    safetyAlertTitle: "Nageenyi keessan amma dursa qaba.",
+    safetyAlertBody: "Yoo balaa hatattamaa keessa jirtan, yoo danda'ame gara bakka nageenya qabuutti deemaatii nama amanamtan yookaan tajaajila balaa hatattamaa naannoo keessanii qunnamaa. EVE gargaarsa erguu hin danda'u.",
+    safetyOptionsNow: "Amma filannoowwan deeggarsaa ilaalaa",
+    supportQuestion: "Deeggarsi akkamii isin gargaaruu danda'a?",
+    supportPrompt: "Filannoo tokkoo ol filachuu dandeessu. Booda jijjiiruu dandeessu.",
+    supportOptions: {
+      emotional: "Nama waliin haasa'uu / deeggarsa miiraa",
+      medical: "Deeggarsa fayyaa",
+      legal: "Odeeffannoo seeraa",
+      protection: "Eegumsa fi bakka nageenya qabu",
+      options: "Filannoowwan koo hubachuuf gargaarsa",
+      unsure: "Hin beeku. Na qajeelchi.",
+    },
+    supportRequired: "Yoo xiqqaate filannoo deeggarsaa tokko filadhaa.",
+    guidedTitle: "Waliin haa ifoomsinu.",
+    guidedQuestion: "Amma maaltu caalaatti isin gargaaruu danda'a?",
+    guidedOptions: {
+      emotional: "Nama na dhaggeeffatu",
+      medical: "Kunuunsa fayyaa yookaan yaalaa",
+      legal: "Filannoowwan seeraa koo hubachuu",
+      protection: "Bakka nageenya qabu",
+      options: "Filannoowwan koo qorachuu",
+    },
+    guidedRequired: "Waan caalaatti isin gargaaru filadhaa.",
+    optionalSettings: "Filannoo: deeggarsa naannoo barbaaduuf",
+    regionLabel: "Naannoo",
+    regionNotSpecified: "Ibsa kennuu hin barbaadu",
+    languageLabel: "Afaan deeggarsaa",
+    optionalNote: "Yaadannoo filannoo (darbuu dandeessu)",
+    notePrompt: "Waan nageenya isiniif fakkaatu qofa barreessaa. Maqaa yookaan odeeffannoo quunnamtii hin galchinaa.",
+    noteTooLong: "Yaadannoon keessan qubee 240 hin caalin.",
+    notePii: "Lakkoofsa bilbilaa, imeelii yookaan maqaa dhuunfaa haquu maaloo.",
+    photoDescriptionHint: "Ibsi gabaabaan filannoo dha. Maqaa fi odeeffannoo quunnamtii hin galchinaa.",
+    photoDescriptionTooLong: "Ibsi suuraa qubee 120 hin caalin.",
+    photoDescriptionPii: "Lakkoofsa bilbilaa, imeelii yookaan maqaa dhuunfaa haquu maaloo.",
+    evidenceTitle: "Suuraa yookaan yaadannoo sagalee filannoo",
+    evidenceDescription: "Darbuu dandeessu. Agarsiisni yookaan waraabbiin fuula kana qofa keessa hafa; hin ergamu yookaan hin kuufamu.",
+    evidenceConsent: "Fuula kana keessatti ragaa yeroo gabaabaaf dabaluuf nan walii gala.",
+    photoLabel: "Suuraa filadhaa",
+    voiceLabel: "Yaadannoo sagalee",
+    recordingStart: "Waraabuu jalqabi",
+    recordingStop: "Waraabuu dhaabi",
+    removeEvidence: "Haqi",
+    mediaUnavailable: "Suuraa yookaan sagalee waraabuun biraawzara kana keessatti hin danda'amu.",
+    imageOnly: "Faayila suuraa filadhaa maaloo.",
+    evidenceConsentRequired: "Suuraa yookaan waraabbii dabaluuf hayyamni barbaachisa.",
+    microphoneDenied: "Hayyamni maayikirofoonii hin kennamne yookaan waraabuun hin jalqabne.",
+    temporaryEvidence: "Ragaan fuula kana qofa keessa hafa. Hin ergamu yookaan hin kuufamu.",
+    back: "Deebi'i",
+    next: "Itti Fufi",
+    cancel: "Haqi fi qulqulleessi",
+    reviewTitle: "Deebii keessan irra deebi'ii ilaalaa",
+    reviewCategory: "Maal ta'e?",
+    reviewWhen: "Yoom?",
+    reviewSafety: "Nageenya qabduu?",
+    reviewSupport: "Deeggarsa barbaaddan",
+    reviewRegion: "Naannoo",
+    reviewLanguage: "Afaan",
+    reviewNote: "Yaadannoo keessan",
+    reviewEvidence: "Ragaa filannoo",
+    edit: "Jijjiiri",
+    noSubmissionNotice: "EVE yeroo ammaa gabaasa hin ergitu. Itti fufuun deebii keessan hin ergitu yookaan hin qoodu. Tarreen deeggarsaa adda bahee fe'ama; deebiin keessan hin dabalamu.",
+    seeSupport: "Deeggarsa wal-fakkaatu ilaalaa",
+    recommendationsTitle: "Deeggarsa fi tarkaanfii itti aanu",
+    recommendationsIntro: "Filannoowwan kun waan filattan irratti hundaa'u. Galmeewwan akka mirkanaa'an mallatteeffaman qofa agarsiifna; odeeffannoon jijjiiramuu waan danda'uuf dhaabbata sana waliin mirkaneeffadhaa.",
+    recommendationsLoading: "Filannoowwan deeggarsaa fe'aa jira…",
+    recommendationsError: "Filannoowwan deeggarsaa amma fe'uun hin danda'amne.",
+    retry: "Irra deebi'ii yaali",
+    noMatches: "Amma tajaajilli mirkanaa'e filannoo keessan wajjin walsimu hin jiru.",
+    serviceProvided: "Gargaarsa kennan",
+    location: "Bakka",
+    locationNotVerified: "Bakka hin mirkanoofne; osoo hin dhaqin dhaabbata qunnamaa.",
+    contact: "Odeeffannoo quunnamtii mirkanaa'e",
+    contactNotVerified: "Odeeffannoon quunnamtii mirkanaa'e hin jiru.",
+    hours: "Sa'aatii hojii mirkanaa'e",
+    hoursNotVerified: "Sa'aatiin hojii hin mirkanoofne. Osoo hin dhaqin mirkaneeffadhaa.",
+    eligibility: "Eenyu fayyadamuu danda'a",
+    officialWebsite: "Marsariitii ofiisaa",
+    source: "Madda",
+    lastChecked: "Maddi itti mirkanaa'e",
+    urgentNextStep: "Yoo balaa hatattamaa keessa jirtan, yoo danda'ame gara bakka nageenya qabuutti deemaatii nama amanamtan yookaan tajaajila balaa hatattamaa naannoo qunnamaa. EVE gargaarsa erguu hin danda'u.",
+    generalNextSteps: "Gabaasa osoo hin gootin waa'ee mirgaa fi filannoowwan waliigalaa barachuu dandeessu.",
+    learnMore: "Waa'ee mirgaa fi filannoowwan baradhaa",
+    startOver: "Irra deebi'ii jalqabi",
+  },
+  privacy: {
+    ...EN_DICTIONARY.privacy,
+    eyebrow: "Wiirtuu Iccitii fi Nageenyaa",
+    title: "Daangaa dhugaa, waadaa sobaa malee.",
+  },
+  footer: {
+    aboutLink: "Waa'ee EVE (ሄዋን)",
+    supportLink: "Deeggarsa Barbaadi",
+    navigatorLink: "Nu Qunnamaa",
+    privacyLink: "Iccitii fi Nageenya",
+    accessibilityLink: "Dhaqqabummaa",
+    contactLink: "Waa'ee Pirojektichaa",
+    adminLink: "Bulchiinsa",
+    prototypeNote: "EVE (ሄዋን) Qophii Deeggarsa Itoophiyaa. Odeeffannoo agarsiisaa qofa — tajaajila hatattamaa kallattii miti.",
   },
 };
 
 export function getDictionary(lang: LanguageCode): TranslationDictionary {
   if (lang === "am") return AM_DICTIONARY;
+  if (lang === "om") return OM_DICTIONARY;
   return EN_DICTIONARY;
 }

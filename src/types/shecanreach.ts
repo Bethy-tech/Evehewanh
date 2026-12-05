@@ -1,4 +1,21 @@
-export type LanguageCode = "en" | "am" | "om" | "ti";
+export type LanguageCode = "en" | "am" | "om" | "ti" | "so" | "sid";
+
+export interface VoiceNoteEvidence {
+  id: string;
+  label: string;
+  createdAt: string;
+  durationSeconds: number;
+  audioDataUrl: string;
+}
+
+export interface LocalReportSummary {
+  id: string;
+  referenceId: string;
+  category: string;
+  supportType: string;
+  region: string;
+  createdAt: string;
+}
 
 export type LanguageStatus = "available" | "prototype_unvalidated" | "planned";
 

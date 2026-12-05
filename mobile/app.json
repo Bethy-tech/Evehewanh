@@ -10,15 +10,15 @@
     "backgroundColor": "#FFFFFF",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "org.shecanreach.app",
+      "bundleIdentifier": "org.evehewanh.app",
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "SheCanReach uses the microphone only when you tap to record a voice question for Mimi."
+        "NSMicrophoneUsageDescription": "EVE (ሄዋን) uses the microphone only when you tap to record a voice question for Mimi."
       }
     },
     "android": {
-      "package": "org.shecanreach.app",
+      "package": "org.evehewanh.app",
       "adaptiveIcon": {
-        "backgroundColor": "#38234D",
+        "backgroundColor": "#1E5E42",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -40,7 +40,7 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#FAF8F5"
+          "backgroundColor": "#FFFFFF"
         }
       ],
       "expo-sqlite",
