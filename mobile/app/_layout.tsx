@@ -94,17 +94,9 @@ export default function RootLayout() {
     }
   }, [fontsLoaded, fontError]);
 
-  if (!fontsLoaded && !fontError) {
-    return (
-      <View style={styles.loadingScreen}>
-        <ActivityIndicator size="large" color={Palette.plum} />
-      </View>
-    );
-  }
-
   return (
     <AppStateProvider>
-      <StatusBar style="dark" backgroundColor={Palette.cream} />
+      <StatusBar style="dark" />
       <AppContentShell />
     </AppStateProvider>
   );

@@ -2,7 +2,7 @@ import type { AppTranslations } from '@/locales/types';
 
 export const am: AppTranslations = {
   brand: {
-    name: 'SheCanReach',
+    name: 'EVE (ሄዋን)',
     tagline: 'መብቶችዎ። ምርጫዎችዎ። ድጋፍዎ።',
     shortExitLabel: 'ውጣ',
   },

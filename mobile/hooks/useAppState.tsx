@@ -100,7 +100,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [isUnlocked, setIsUnlocked] = useState(false);
-  const [isQuickExited, setIsQuickExited] = useState(false);
+  // Start on the neutral Weather screen on launch; double-tap anywhere to enter PIN/app
+  const [isQuickExited, setIsQuickExited] = useState(true);
   const [reports, setReports] = useState<IncidentReport[]>([]);
   const [offlineLessonIds, setOfflineLessonIds] = useState<string[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
@@ -110,6 +111,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let mounted = true;
+    const readyTimeout = setTimeout(() => {
+      if (mounted) setIsReady(true);
+    }, 1500);
     (async () => {
       try {
         const [loadedSettings, loadedProfile, loadedReports, loadedLessons, loadedNotifs] =
@@ -153,12 +157,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
           }
         }
       } finally {
+        clearTimeout(readyTimeout);
         if (mounted) setIsReady(true);
       }
     })();
 
     return () => {
       mounted = false;
+      clearTimeout(readyTimeout);
     };
   }, []);
 

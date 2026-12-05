@@ -1,40 +1,28 @@
 import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
-
-import { Text, View } from '@/components/Themed';
+import React from 'react';
+import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Palette, Spacing } from '@/constants/theme';
+import { useAppState } from '@/hooks/useAppState';
 
 export default function NotFoundScreen() {
+  const { t } = useAppState();
   return (
-    <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
+    <SafeAreaView style={styles.safe}>
+      <Stack.Screen options={{ title: t.brand.name }} />
       <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
-
-        <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
+        <Text style={styles.title}>{t.brand.name}</Text>
+        <Link href="/(tabs)" style={styles.link}>
+          <Text style={styles.linkText}>{t.tabs.home}</Text>
         </Link>
       </View>
-    </>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
-    fontSize: 14,
-    color: '#2e78b7',
-  },
+  safe: { flex: 1, backgroundColor: Palette.cream },
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.xl },
+  title: { fontSize: 20, fontWeight: '700', color: Palette.plum },
+  link: { marginTop: Spacing.lg, paddingVertical: Spacing.sm, paddingHorizontal: Spacing.lg },
+  linkText: { fontSize: 15, fontWeight: '600', color: Palette.coralDark },
 });

@@ -1,18 +1,13 @@
 import { useRouter } from 'expo-router';
 import {
-  ArrowRight,
   BookOpen,
   FilePlus2,
-  HeartHandshake,
-  MessageCircleHeart,
-  PhoneCall,
-  ShieldAlert,
-  ShieldCheck,
+  Home as HomeIcon,
+  Mic,
   UserRound,
 } from 'lucide-react-native';
-import React, { useMemo, useState } from 'react';
+import React from 'react';
 import {
-  Image,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -20,255 +15,173 @@ import {
   Text,
   View,
 } from 'react-native';
-import { EmergencyModal } from '@/components/common/EmergencyModal';
-import { NotificationsModal } from '@/components/common/NotificationsModal';
 import { SafeHeader } from '@/components/common/SafeHeader';
 import { getScaledTextStyle, Palette, Radii, Shadows, Spacing } from '@/constants/theme';
 import { useAppState } from '@/hooks/useAppState';
 
 export default function HomeScreen() {
   const router = useRouter();
-  const { settings, t, profile } = useAppState();
-  const [emergencyOpen, setEmergencyOpen] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
-
+  const { settings, t } = useAppState();
   const lang = settings.language;
-
-  const encouragingLine = useMemo(() => {
-    const msgs = t.home.encouragingMessages;
-    const idx = new Date().getDate() % msgs.length;
-    return msgs[idx] ?? msgs[0];
-  }, [t]);
-
-  const featureCards = [
-    {
-      key: 'report',
-      title: t.home.cards.reportTitle,
-      subtitle: t.home.cards.reportSubtitle,
-      icon: FilePlus2,
-      bg: Palette.coralSoft,
-      iconBg: Palette.coralDark,
-      border: '#F0C7C2',
-      route: '/(tabs)/report',
-    },
-    {
-      key: 'mimi',
-      title: t.home.cards.mimiTitle,
-      subtitle: t.home.cards.mimiSubtitle,
-      icon: MessageCircleHeart,
-      bg: Palette.lavenderSoft,
-      iconBg: Palette.plum,
-      border: Palette.lavenderBorder,
-      route: '/(tabs)/mimi',
-      hasAvatar: true,
-    },
-    {
-      key: 'learn',
-      title: t.home.cards.learnTitle,
-      subtitle: t.home.cards.learnSubtitle,
-      icon: BookOpen,
-      bg: Palette.white,
-      iconBg: Palette.lavender,
-      border: Palette.border,
-      route: '/(tabs)/learn',
-    },
-    {
-      key: 'profile',
-      title: t.home.cards.profileTitle,
-      subtitle: t.home.cards.profileSubtitle,
-      icon: UserRound,
-      bg: Palette.white,
-      iconBg: Palette.sage,
-      border: Palette.border,
-      route: '/(tabs)/profile',
-    },
-  ];
 
   return (
     <SafeAreaView style={styles.safe}>
-      <SafeHeader
-        showBrand
-        showNotifications
-        onOpenNotifications={() => setNotificationsOpen(true)}
-      />
+      <SafeHeader showBrand />
 
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
       >
-        {/* Calm Welcome Banner */}
-        <View style={[styles.welcomeCard, Shadows.card]}>
-          <View style={styles.welcomeTopRow}>
-            <View style={styles.userBadge}>
-              <ShieldCheck size={14} color={Palette.plum} />
-              <Text
-                style={[
-                  getScaledTextStyle(12, lang, settings.fontScale, 'bold'),
-                  { color: Palette.plum },
-                ]}
-              >
-                {profile?.userId ?? 'User'}
-              </Text>
+        {/* Top Navigation Row: Profile icon on left + Home beside it */}
+        <View style={styles.topNavRow}>
+          <Pressable
+            onPress={() => router.push('/(tabs)/profile')}
+            style={({ pressed }) => [styles.topNavPill, pressed && { opacity: 0.8 }]}
+          >
+            <View style={styles.profileCircle}>
+              <UserRound size={18} color={Palette.plum} />
             </View>
-            <Pressable
-              onPress={() => router.push('/safety')}
-              style={styles.safetyLinkPill}
+            <Text
+              style={[
+                getScaledTextStyle(14, lang, settings.fontScale, 'semibold'),
+                { color: Palette.plum },
+              ]}
             >
-              <Text
-                style={[
-                  getScaledTextStyle(11, lang, settings.fontScale, 'semibold'),
-                  { color: Palette.plumLight },
-                ]}
-              >
-                {t.brand.shortExitLabel} ?
-              </Text>
-            </Pressable>
-          </View>
+              {t.tabs.profile}
+            </Text>
+          </Pressable>
 
+          <Pressable
+            onPress={() => router.replace('/(tabs)')}
+            style={({ pressed }) => [styles.topNavHomePill, pressed && { opacity: 0.85 }]}
+          >
+            <HomeIcon size={17} color={Palette.white} />
+            <Text
+              style={[
+                getScaledTextStyle(14, lang, settings.fontScale, 'bold'),
+                { color: Palette.white },
+              ]}
+            >
+              {t.tabs.home}
+            </Text>
+          </Pressable>
+        </View>
+
+        {/* Peaceful Welcome Heading */}
+        <View style={styles.introBox}>
           <Text
             style={[
               getScaledTextStyle(22, lang, settings.fontScale, 'bold'),
-              { color: Palette.plum, marginTop: Spacing.sm },
+              { color: Palette.plum },
             ]}
           >
-            {t.home.greeting}
+            {t.brand.name}
           </Text>
           <Text
             style={[
               getScaledTextStyle(14, lang, settings.fontScale, 'regular'),
-              { color: Palette.inkSecondary, marginTop: Spacing.xs },
+              { color: Palette.inkSecondary, marginTop: 4 },
             ]}
           >
-            {encouragingLine}
+            {t.brand.tagline}
           </Text>
         </View>
 
-        {/* Immediate Safety Shortcut */}
+        {/* Middle Section: Two large, rounded, side-by-side action buttons (REPORT & TALK TO US) */}
+        <View style={styles.sideBySideRow}>
+          <Pressable
+            onPress={() => router.push('/(tabs)/report')}
+            style={({ pressed }) => [
+              styles.halfCard,
+              styles.reportCard,
+              Shadows.card,
+              pressed && { transform: [{ scale: 0.98 }], opacity: 0.92 },
+            ]}
+          >
+            <View style={[styles.bigIconCircle, { backgroundColor: Palette.plum }]}>
+              <FilePlus2 size={28} color={Palette.white} />
+            </View>
+            <Text
+              style={[
+                getScaledTextStyle(17, lang, settings.fontScale, 'bold'),
+                { color: Palette.plum, textAlign: 'center' },
+              ]}
+            >
+              {t.home.cards.reportTitle}
+            </Text>
+            <Text
+              style={[
+                getScaledTextStyle(12, lang, settings.fontScale, 'regular'),
+                { color: Palette.inkSecondary, textAlign: 'center' },
+              ]}
+            >
+              {t.home.cards.reportSubtitle}
+            </Text>
+          </Pressable>
+
+          <Pressable
+            onPress={() => router.push('/(tabs)/mimi')}
+            style={({ pressed }) => [
+              styles.halfCard,
+              styles.talkCard,
+              Shadows.card,
+              pressed && { transform: [{ scale: 0.98 }], opacity: 0.92 },
+            ]}
+          >
+            <View style={[styles.bigIconCircle, { backgroundColor: Palette.coralDark }]}>
+              <Mic size={28} color={Palette.white} />
+            </View>
+            <Text
+              style={[
+                getScaledTextStyle(17, lang, settings.fontScale, 'bold'),
+                { color: Palette.plum, textAlign: 'center' },
+              ]}
+            >
+              {t.home.cards.mimiTitle}
+            </Text>
+            <Text
+              style={[
+                getScaledTextStyle(12, lang, settings.fontScale, 'regular'),
+                { color: Palette.inkSecondary, textAlign: 'center' },
+              ]}
+            >
+              {t.home.cards.mimiSubtitle}
+            </Text>
+          </Pressable>
+        </View>
+
+        {/* Bottom Section: One large, prominent LEARN ABOUT GBV button */}
         <Pressable
-          onPress={() => setEmergencyOpen(true)}
+          onPress={() => router.push('/(tabs)/learn')}
           style={({ pressed }) => [
-            styles.safetyShortcut,
-            Shadows.card,
-            pressed && { opacity: 0.9 },
+            styles.learnFullCard,
+            Shadows.elevated,
+            pressed && { transform: [{ scale: 0.99 }], opacity: 0.94 },
           ]}
         >
-          <View style={styles.safetyIconWrap}>
-            <PhoneCall size={20} color={Palette.white} />
+          <View style={styles.learnIconWrap}>
+            <BookOpen size={30} color={Palette.white} />
           </View>
           <View style={{ flex: 1 }}>
             <Text
               style={[
-                getScaledTextStyle(15, lang, settings.fontScale, 'bold'),
-                { color: Palette.coralDark },
+                getScaledTextStyle(18, lang, settings.fontScale, 'bold'),
+                { color: Palette.white },
               ]}
             >
-              {t.home.safetyShortcutTitle}
+              {t.home.cards.learnTitle}
             </Text>
             <Text
               style={[
-                getScaledTextStyle(12, lang, settings.fontScale, 'medium'),
-                { color: Palette.inkSecondary, marginTop: 2 },
+                getScaledTextStyle(13, lang, settings.fontScale, 'regular'),
+                { color: Palette.lavenderSoft, marginTop: 3 },
               ]}
             >
-              {t.home.safetyShortcutSubtitle}
+              {t.home.cards.learnSubtitle}
             </Text>
           </View>
-          <ArrowRight size={18} color={Palette.coralDark} />
-        </Pressable>
-
-        {/* Four Main Feature Cards — High clarity for low-literacy accessibility */}
-        <View style={styles.cardsGrid}>
-          {featureCards.map((card) => {
-            const IconComp = card.icon;
-            return (
-              <Pressable
-                key={card.key}
-                onPress={() => router.push(card.route as never)}
-                style={({ pressed }) => [
-                  styles.featureCard,
-                  { backgroundColor: card.bg, borderColor: card.border },
-                  Shadows.card,
-                  pressed && { transform: [{ scale: 0.985 }], opacity: 0.94 },
-                ]}
-              >
-                <View style={styles.featureCardHeader}>
-                  {card.hasAvatar && !settings.lowBandwidth ? (
-                    <Image
-                      source={require('../../assets/images/mimi-avatar.jpg')}
-                      style={styles.mimiMiniAvatar}
-                    />
-                  ) : (
-                    <View style={[styles.featureIconCircle, { backgroundColor: card.iconBg }]}>
-                      <IconComp size={24} color={Palette.white} />
-                    </View>
-                  )}
-                  <ArrowRight size={18} color={Palette.plumLight} />
-                </View>
-
-                <View style={styles.featureTextWrap}>
-                  <Text
-                    style={[
-                      getScaledTextStyle(17, lang, settings.fontScale, 'bold'),
-                      { color: Palette.plum },
-                    ]}
-                  >
-                    {card.title}
-                  </Text>
-                  <Text
-                    style={[
-                      getScaledTextStyle(13, lang, settings.fontScale, 'regular'),
-                      { color: Palette.inkSecondary, marginTop: 3 },
-                    ]}
-                  >
-                    {card.subtitle}
-                  </Text>
-                </View>
-              </Pressable>
-            );
-          })}
-        </View>
-
-        {/* Verified Ethiopian Directory Shortcut */}
-        <Pressable
-          onPress={() => router.push('/(tabs)/learn?tab=directory' as never)}
-          style={({ pressed }) => [styles.directoryBanner, pressed && { opacity: 0.85 }]}
-        >
-          <HeartHandshake size={20} color={Palette.plum} />
-          <Text
-            style={[
-              getScaledTextStyle(14, lang, settings.fontScale, 'semibold'),
-              { color: Palette.plum, flex: 1 },
-            ]}
-          >
-            {t.home.verifiedDirectoryCta}
-          </Text>
-          <ArrowRight size={16} color={Palette.plum} />
-        </Pressable>
-
-        {/* Quick Exit reminder footer */}
-        <Pressable onPress={() => router.push('/safety')} style={styles.hintFooter}>
-          <ShieldAlert size={14} color={Palette.inkMuted} />
-          <Text
-            style={[
-              getScaledTextStyle(12, lang, settings.fontScale, 'medium'),
-              { color: Palette.inkMuted, flex: 1 },
-            ]}
-          >
-            {t.home.quickExitHint}
-          </Text>
         </Pressable>
       </ScrollView>
-
-      <EmergencyModal
-        visible={emergencyOpen}
-        onClose={() => setEmergencyOpen(false)}
-      />
-
-      <NotificationsModal
-        visible={notificationsOpen}
-        onClose={() => setNotificationsOpen(false)}
-        onNavigate={(route) => router.push(route as never)}
-      />
     </SafeAreaView>
   );
 }
@@ -276,102 +189,93 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: Palette.cream,
+    backgroundColor: Palette.white,
   },
   scroll: {
     padding: Spacing.lg,
-    gap: Spacing.md + 2,
+    gap: Spacing.lg,
     paddingBottom: Spacing.xxxl,
   },
-  welcomeCard: {
-    backgroundColor: Palette.white,
-    borderRadius: Radii.xl,
-    padding: Spacing.xl,
-    borderWidth: 1,
-    borderColor: Palette.border,
-  },
-  welcomeTopRow: {
+  topNavRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: Spacing.sm,
   },
-  userBadge: {
+  topNavPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: Spacing.sm,
     backgroundColor: Palette.lavenderSoft,
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 5,
+    paddingRight: Spacing.md + 2,
+    paddingLeft: 6,
+    paddingVertical: 6,
     borderRadius: Radii.pill,
-  },
-  safetyLinkPill: {
-    paddingHorizontal: Spacing.sm + 2,
-    paddingVertical: 4,
-    borderRadius: Radii.pill,
-    backgroundColor: Palette.creamWarm,
-  },
-  safetyShortcut: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.md,
-    backgroundColor: Palette.coralSoft,
-    borderRadius: Radii.lg,
-    padding: Spacing.md + 2,
-    borderWidth: 1,
-    borderColor: '#F1C5C0',
-  },
-  safetyIconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: Palette.coralDark,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cardsGrid: {
-    gap: Spacing.md,
-  },
-  featureCard: {
-    borderRadius: Radii.xl,
-    padding: Spacing.xl,
-    borderWidth: 1,
-    gap: Spacing.md,
-  },
-  featureCardHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  featureIconCircle: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  mimiMiniAvatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    borderWidth: 2,
-    borderColor: Palette.plum,
-  },
-  featureTextWrap: {},
-  directoryBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.md,
-    backgroundColor: Palette.lavenderSoft,
-    borderRadius: Radii.lg,
-    padding: Spacing.lg,
     borderWidth: 1,
     borderColor: Palette.lavenderBorder,
   },
-  hintFooter: {
+  profileCircle: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: Palette.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  topNavHomePill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    paddingHorizontal: Spacing.xs,
-    marginTop: Spacing.xs,
+    backgroundColor: Palette.plum,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: 10,
+    borderRadius: Radii.pill,
+  },
+  introBox: {
+    paddingHorizontal: 2,
+  },
+  sideBySideRow: {
+    flexDirection: 'row',
+    gap: Spacing.md,
+  },
+  halfCard: {
+    flex: 1,
+    borderRadius: Radii.xl,
+    padding: Spacing.xl,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 190,
+    gap: Spacing.sm + 2,
+    borderWidth: 1,
+  },
+  reportCard: {
+    backgroundColor: Palette.lavenderSoft,
+    borderColor: Palette.lavenderBorder,
+  },
+  talkCard: {
+    backgroundColor: Palette.creamWarm,
+    borderColor: Palette.lavenderBorder,
+  },
+  bigIconCircle: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  learnFullCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.lg,
+    backgroundColor: Palette.plum,
+    borderRadius: Radii.xl,
+    padding: Spacing.xl + 2,
+  },
+  learnIconWrap: {
+    width: 56,
+    height: 56,
+    borderRadius: 18,
+    backgroundColor: Palette.plumLight,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
