@@ -13,6 +13,45 @@ export interface LanguageMetadata {
 
 export type ServiceCategory =
   | "legal"
+  | "healthcare"
+  | "psychosocial"
+  | "protection"
+  | "womens-org";
+
+export type VerificationStatus =
+  | "verified_sample"
+  | "pending_verification"
+  | "demo_placeholder";
+
+export interface SupportService {
+  id: string;
+  name: string;
+  nameAm?: string;
+  category: ServiceCategory;
+  shortDescription: string;
+  shortDescriptionAm?: string;
+  locationVerified: boolean;
+  city?: string;
+  region?: string;
+  addressNote?: string;
+  availableSupport: string[];
+  availableSupportAm?: string[];
+  openingHoursVerified: boolean;
+  openingHours?: string;
+  contactVerified: boolean;
+  contact?: {
+    phone?: string;
+    email?: string;
+    inPersonHoursNote?: string;
+  };
+  verificationStatus: VerificationStatus;
+  lastVerifiedDate: string;
+  languagesSupported: string[];
+  isDemonstrationEntry: boolean;
+}
+
+export type EthiopianServiceCategory =
+  | "legal"
   | "medical"
   | "psychosocial"
   | "one-stop-centre"
@@ -21,7 +60,7 @@ export type ServiceCategory =
   | "gbv-support"
   | "government";
 
-export type VerificationStatus =
+export type EthiopianVerificationStatus =
   | "verified_direct"
   | "verified_partner_source"
   | "needs_confirmation";
@@ -32,7 +71,7 @@ export interface EthiopianService {
   id: string;
   officialName: string;
   officialNameAm?: string;
-  category: ServiceCategory;
+  category: EthiopianServiceCategory;
   description: string;
   descriptionAm?: string;
   servicesOffered: string[];
@@ -54,7 +93,7 @@ export interface EthiopianService {
   sourceName: string;
   sourceUrl: string;
   lastVerifiedDate: string;
-  verificationStatus: VerificationStatus;
+  verificationStatus: EthiopianVerificationStatus;
   verificationNotes?: string;
 }
 
@@ -103,9 +142,42 @@ export interface KnowledgeChunk {
 }
 
 export interface NavigatorReference {
+  id: string;
+  label: string;
+  href: string;
+}
+
+export interface NavigatorSourceReference {
   title: string;
   sourceName: string;
   url: string;
+}
+
+export interface NavigatorMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  timestamp: string;
+  piiDetected?: boolean;
+  containsUrgentCue?: boolean;
+  safetyNotice?: string;
+  references?: NavigatorReference[];
+}
+
+export interface NavigatorContextInput {
+  language: LanguageCode;
+  services: SupportService[];
+  history: NavigatorMessage[];
+}
+
+export interface AiNavigatorProvider {
+  readonly id: string;
+  readonly displayName: string;
+  readonly isLocalOnly: boolean;
+  respond(
+    userMessage: string,
+    context: NavigatorContextInput
+  ): Promise<Omit<NavigatorMessage, "id" | "role" | "timestamp">>;
 }
 
 export interface NavigatorApiResponse {
@@ -113,7 +185,7 @@ export interface NavigatorApiResponse {
   mode: "live_gemini" | "live_openai" | "grounded_retrieval_only";
   providerConfigured: boolean;
   providerLabel: string;
-  sources: NavigatorReference[];
+  sources: NavigatorSourceReference[];
   matchedServices: EthiopianService[];
   suggestedFollowUps: Array<{ label: string; query: string }>;
   containsUrgentCue: boolean;

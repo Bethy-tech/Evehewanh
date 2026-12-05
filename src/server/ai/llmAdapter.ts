@@ -9,7 +9,7 @@ import type {
   KnowledgeChunk,
   LanguageCode,
   NavigatorApiResponse,
-  NavigatorReference,
+  NavigatorSourceReference,
 } from "@/types/shecanreach";
 
 export interface NavigateInput {
@@ -225,7 +225,7 @@ export async function generateGroundedNavigatorResponse(
   const chunks = retrieveRelevantKnowledge(query, 3);
   const matchedServices = retrieveRelevantServices(query, input.services, 4);
 
-  const sourceMap = new Map<string, NavigatorReference>();
+  const sourceMap = new Map<string, NavigatorSourceReference>();
   for (const c of chunks) {
     sourceMap.set(c.sourceUrl + c.sourceName, {
       title: c.title,

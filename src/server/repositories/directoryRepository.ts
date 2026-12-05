@@ -4,16 +4,16 @@ import { VERIFIED_ETHIOPIAN_SERVICES } from "@/data/verifiedEthiopianServices";
 import { getPostgresPool } from "@/server/db/pool";
 import type {
   EthiopianService,
-  ServiceCategory,
-  VerificationStatus,
+  EthiopianServiceCategory,
+  EthiopianVerificationStatus,
 } from "@/types/shecanreach";
 
 export interface DirectoryFilters {
   q?: string;
-  category?: ServiceCategory | "all";
+  category?: EthiopianServiceCategory | "all";
   region?: string;
   city?: string;
-  verificationStatus?: VerificationStatus | "all";
+  verificationStatus?: EthiopianVerificationStatus | "all";
 }
 
 const LOCAL_DATA_PATH = path.join(process.cwd(), "data", "services.json");
@@ -42,7 +42,7 @@ function mapPgRowToService(row: Record<string, unknown>): EthiopianService {
     id: String(row.id),
     officialName: String(row.official_name),
     officialNameAm: row.official_name_am ? String(row.official_name_am) : undefined,
-    category: row.category as ServiceCategory,
+    category: row.category as EthiopianServiceCategory,
     description: String(row.description),
     descriptionAm: row.description_am ? String(row.description_am) : undefined,
     servicesOffered: Array.isArray(row.services_offered)
@@ -68,7 +68,7 @@ function mapPgRowToService(row: Record<string, unknown>): EthiopianService {
     sourceName: String(row.source_name),
     sourceUrl: String(row.source_url),
     lastVerifiedDate: String(row.last_verified_date).slice(0, 10),
-    verificationStatus: row.verification_status as VerificationStatus,
+    verificationStatus: row.verification_status as EthiopianVerificationStatus,
     verificationNotes: row.verification_notes
       ? String(row.verification_notes)
       : undefined,

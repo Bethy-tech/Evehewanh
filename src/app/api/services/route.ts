@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { isAdminAuthConfigured, isRequestAdminAuthorized } from "@/server/auth/adminAuth";
 import { listServices, upsertService } from "@/server/repositories/directoryRepository";
-import type { ServiceCategory, VerificationStatus } from "@/types/shecanreach";
+import type {
+  EthiopianServiceCategory,
+  EthiopianVerificationStatus,
+} from "@/types/shecanreach";
 
 const createServiceSchema = z.object({
   id: z.string().min(2).max(80).regex(/^[a-z0-9-]+$/).optional(),
@@ -49,11 +52,13 @@ const createServiceSchema = z.object({
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const q = searchParams.get("q") ?? undefined;
-  const category = (searchParams.get("category") ?? "all") as ServiceCategory | "all";
+  const category = (searchParams.get("category") ?? "all") as
+    | EthiopianServiceCategory
+    | "all";
   const region = searchParams.get("region") ?? "all";
   const city = searchParams.get("city") ?? "all";
   const verificationStatus = (searchParams.get("verificationStatus") ?? "all") as
-    | VerificationStatus
+    | EthiopianVerificationStatus
     | "all";
 
   const services = await listServices({
