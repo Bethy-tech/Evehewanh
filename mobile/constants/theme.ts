@@ -9,42 +9,42 @@ import type { FontScaleMode, LanguageCode } from '@/types';
  * Accent: Soft Coral (#E67E73)
  */
 export const Palette = {
-  // Brand Core
-  plum: '#38234D',
-  plumDark: '#261536',
-  plumLight: '#543870',
-  lavender: '#8B68B0',
-  lavenderSoft: '#EEE8F5',
-  lavenderMuted: '#DFD4EC',
-  lavenderBorder: '#E2D9EC',
+  // Brand Core — White & Light Green
+  plum: '#1E5E42', // Deep forest green primary
+  plumDark: '#14422E',
+  plumLight: '#2E7D5B',
+  lavender: '#4FA37B', // Soft medium green
+  lavenderSoft: '#EBF7F0', // Light green surface
+  lavenderMuted: '#D6EFE0',
+  lavenderBorder: '#CBE6D6',
 
   // Backgrounds & Surfaces
-  cream: '#FAF8F5',
-  creamWarm: '#F5F0E8',
+  cream: '#FFFFFF', // Primary white background
+  creamWarm: '#F6FBF8', // Subtle light green tint
   white: '#FFFFFF',
-  surfaceTint: '#F6F2FA',
+  surfaceTint: '#F2F9F5',
 
   // Accents
-  coral: '#E67E73',
-  coralSoft: '#FCEBE9',
-  coralDark: '#C95A4F',
+  coral: '#3B9B6E', // Light-green accent
+  coralSoft: '#E6F5ED',
+  coralDark: '#267350',
 
   // Semantic & Trust
-  sage: '#2F6B5A',
-  sageSoft: '#E6F2EE',
-  amber: '#A86214',
-  amberSoft: '#FDF3E3',
+  sage: '#1E6B4B',
+  sageSoft: '#E6F4ED',
+  amber: '#9A6012',
+  amberSoft: '#FDF4E6',
   danger: '#B4333B',
   dangerSoft: '#FCEAEB',
 
   // Neutrals & Ink
-  ink: '#211B29',
-  inkSecondary: '#5A5264',
-  inkMuted: '#7E768A',
-  border: '#E5DFEC',
-  shadow: '#271538',
+  ink: '#15221B',
+  inkSecondary: '#475950',
+  inkMuted: '#6D7F75',
+  border: '#E1ECE5',
+  shadow: '#143827',
 
-  // Neutral Weather Quick-Exit Screen Palette (ZERO SheCanReach brand cues)
+  // Neutral Weather Quick-Exit Screen Palette (ZERO brand cues)
   weatherSkyTop: '#E9F2FA',
   weatherSkyCard: '#FFFFFF',
   weatherBlue: '#2A6BB3',

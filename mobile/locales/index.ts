@@ -33,6 +33,16 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
   },
 ];
 
+export const LOCKED_ETHIOPIAN_LANGUAGES: Array<{
+  code: string;
+  nativeName: string;
+  englishName: string;
+}> = [
+  { code: 'ti', nativeName: 'ትግርኛ', englishName: 'Tigrinya' },
+  { code: 'so', nativeName: 'Af-Soomaali', englishName: 'Somali' },
+  { code: 'sid', nativeName: 'Sidaamu Afoo', englishName: 'Sidama' },
+];
+
 const DICTIONARIES: Record<LanguageCode, AppTranslations> = {
   am,
   en,

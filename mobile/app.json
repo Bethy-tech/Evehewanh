@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "SheCanReach",
-    "slug": "shecanreach",
+    "name": "EVE (ሄዋን)",
+    "slug": "eve-hewane",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "shecanreach",
+    "scheme": "eve",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#FAF8F5",
+    "backgroundColor": "#FFFFFF",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "org.shecanreach.app",
@@ -30,7 +30,7 @@
     },
     "web": {
       "bundler": "metro",
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [

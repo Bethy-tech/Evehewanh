@@ -2,7 +2,7 @@ import type { AppTranslations } from '@/locales/types';
 
 export const om: AppTranslations = {
   brand: {
-    name: 'SheCanReach',
+    name: 'EVE (ሄዋን)',
     tagline: 'Mirga Keessan. Filannoo Keessan. Deeggarsa Keessan.',
     shortExitLabel: 'Ba’i',
   },

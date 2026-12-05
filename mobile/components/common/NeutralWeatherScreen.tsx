@@ -7,8 +7,9 @@ import {
   Sun,
   Wind,
 } from 'lucide-react-native';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
+  Platform,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -51,10 +52,41 @@ export function NeutralWeatherScreen() {
   const { returnFromQuickExit } = useAppState();
   const [cityIndex, setCityIndex] = useState(0);
   const city = NEUTRAL_WEATHER_DATA[cityIndex];
+  const lastTapRef = useRef<{ time: number; x: number; y: number } | null>(null);
+
+  const handleWeatherTap = (x: number, y: number) => {
+    const now = Date.now();
+    const prev = lastTapRef.current;
+    if (
+      prev &&
+      now - prev.time <= 340 &&
+      Math.abs(x - prev.x) <= 36 &&
+      Math.abs(y - prev.y) <= 36
+    ) {
+      lastTapRef.current = null;
+      returnFromQuickExit();
+      return;
+    }
+    lastTapRef.current = { time: now, x, y };
+  };
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <StatusBar barStyle="dark-content" backgroundColor={Palette.weatherSkyTop} />
+    <SafeAreaView
+      style={styles.safe}
+      onTouchStart={(e) => {
+        if (e.nativeEvent.touches.length === 1) {
+          handleWeatherTap(e.nativeEvent.pageX, e.nativeEvent.pageY);
+        }
+      }}
+      {...(Platform.OS === 'web'
+        ? {
+            onMouseDown: (e: { clientX: number; clientY: number }) => {
+              handleWeatherTap(e.clientX, e.clientY);
+            },
+          }
+        : {})}
+    >
+      <StatusBar barStyle="dark-content" />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
