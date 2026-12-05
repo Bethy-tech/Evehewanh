@@ -3,18 +3,32 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import {
+  Banknote,
   ArrowLeft,
   ArrowRight,
+  CalendarDays,
   Check,
   CheckCircle2,
   Clock3,
+  Compass,
+  CircleHelp,
+  ExternalLink,
+  FileText,
+  Heart,
   HeartHandshake,
+  HeartPulse,
   Info,
+  Languages,
   MapPin,
   Mic,
   MicOff,
+  Phone,
+  Scale,
   ShieldAlert,
+  ShieldCheck,
+  Stethoscope,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import {
@@ -74,6 +88,37 @@ const ETHIOPIAN_SERVICE_CATEGORIES: EthiopianServiceCategory[] = [
   "gbv-support",
   "government",
 ];
+
+const INCIDENT_ICONS: Record<IncidentCategory, LucideIcon> = {
+  physical_violence: ShieldAlert,
+  emotional_abuse: Heart,
+  sexual_violence: HeartPulse,
+  economic_abuse: Banknote,
+  other: CircleHelp,
+};
+
+const SUPPORT_ICONS: Record<SupportNeed, LucideIcon> = {
+  emotional: Heart,
+  medical: Stethoscope,
+  legal: Scale,
+  protection: ShieldCheck,
+  options: Compass,
+  unsure: CircleHelp,
+};
+
+const TIMEFRAME_ICONS: Record<IncidentTimeframe, LucideIcon> = {
+  today: CalendarDays,
+  this_week: CalendarDays,
+  this_month: CalendarDays,
+  earlier: Clock3,
+  unsure: CircleHelp,
+};
+
+const SAFETY_ICONS: Record<SafetyStatus, LucideIcon> = {
+  safe: ShieldCheck,
+  need_help: ShieldAlert,
+  unsure: CircleHelp,
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -150,32 +195,32 @@ function IconChoice({
   children,
   onClick,
   description,
+  icon,
   className = "",
 }: {
   selected: boolean;
   children: React.ReactNode;
   onClick: () => void;
   description?: string;
+  icon: LucideIcon;
   className?: string;
 }) {
+  const Icon = icon;
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`flex w-full items-start gap-3 rounded-2xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum ${
+      className={`flex w-full items-center gap-3 rounded-2xl border p-4 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum ${
         selected
-          ? "border-plum bg-lavender/75 text-plum"
-          : "border-border bg-white text-ink hover:border-plum/45 hover:bg-surface"
+          ? "report-choice--selected border-plum bg-lavender/75 text-plum shadow-sm"
+          : "border-border bg-white text-ink hover:-translate-y-0.5 hover:border-plum/45 hover:bg-surface hover:shadow-sm"
       } ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-          selected ? "border-plum bg-plum text-white" : "border-ink-muted/50 bg-white"
-        }`}
-      >
-        {selected && <Check className="h-3.5 w-3.5" />}
+      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+        selected ? "bg-white text-plum" : "bg-surface text-ink-muted"
+      }`}>
+        <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold">{children}</span>
@@ -184,6 +229,14 @@ function IconChoice({
             {description}
           </span>
         )}
+      </span>
+      <span
+        aria-hidden="true"
+        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+          selected ? "bg-plum text-white" : "border border-border text-transparent"
+        }`}
+      >
+        <Check className="h-3.5 w-3.5" />
       </span>
     </button>
   );
@@ -203,6 +256,10 @@ export function ReportingDemoView() {
   const recorderRef = useRef<MediaRecorder | null>(null);
   const voiceChunksRef = useRef<Blob[]>([]);
   const discardRecordingRef = useRef(false);
+  const autoAdvanceTimerRef = useRef<number | null>(null);
+  const questionScrollTimerRef = useRef<number | null>(null);
+  const autoAdvanceLockedRef = useRef(false);
+  const safetyQuestionRef = useRef<HTMLDivElement | null>(null);
 
   const form = useForm<ReportFormInput, unknown, ReportFormValues>({
     mode: "onTouched",
@@ -267,6 +324,52 @@ export function ReportingDemoView() {
       if (voiceUrl) URL.revokeObjectURL(voiceUrl);
     };
   }, [photoUrl, voiceUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (autoAdvanceTimerRef.current !== null) {
+        window.clearTimeout(autoAdvanceTimerRef.current);
+      }
+      if (questionScrollTimerRef.current !== null) {
+        window.clearTimeout(questionScrollTimerRef.current);
+      }
+    };
+  }, []);
+
+  const moveToStep = (nextStep: ReportStep) => {
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+    autoAdvanceLockedRef.current = false;
+    setStep(nextStep);
+  };
+
+  const autoAdvanceToStep = (nextStep: ReportStep, delay = 240) => {
+    if (autoAdvanceLockedRef.current) return;
+    autoAdvanceLockedRef.current = true;
+    autoAdvanceTimerRef.current = window.setTimeout(() => {
+      autoAdvanceTimerRef.current = null;
+      autoAdvanceLockedRef.current = false;
+      setStep(nextStep);
+    }, delay);
+  };
+
+  const focusSafetyQuestion = () => {
+    if (questionScrollTimerRef.current !== null) {
+      window.clearTimeout(questionScrollTimerRef.current);
+    }
+    questionScrollTimerRef.current = window.setTimeout(() => {
+      questionScrollTimerRef.current = null;
+      const reducedMotion = window.matchMedia?.(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      safetyQuestionRef.current?.scrollIntoView?.({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "center",
+      });
+    }, 180);
+  };
 
   const toggleCategory = (category: IncidentCategory) => {
     const next = selectedCategories.includes(category)
@@ -390,23 +493,19 @@ export function ReportingDemoView() {
     form.reset(getDefaultValues(language));
     setServices([]);
     setDirectoryStatus("idle");
-    setStep(1);
+    moveToStep(1);
   };
 
-  const continueFrom = (
+  const validateStep = (
     schema:
       | typeof reportCategoryStepSchema
       | typeof reportSafetyStepSchema
       | typeof reportSupportStepSchema,
-    fields: Array<keyof ReportFormInput>,
-    nextStep: ReportStep
-  ) => {
+    fields: Array<keyof ReportFormInput>
+  ): boolean => {
     form.clearErrors(fields);
     const result = schema.safeParse(form.getValues());
-    if (result.success) {
-      setStep(nextStep);
-      return;
-    }
+    if (result.success) return true;
 
     result.error.issues.forEach((issue) => {
       const field = issue.path[0];
@@ -417,6 +516,18 @@ export function ReportingDemoView() {
         });
       }
     });
+    return false;
+  };
+
+  const continueFrom = (
+    schema:
+      | typeof reportCategoryStepSchema
+      | typeof reportSafetyStepSchema
+      | typeof reportSupportStepSchema,
+    fields: Array<keyof ReportFormInput>,
+    nextStep: ReportStep
+  ) => {
+    if (validateStep(schema, fields)) moveToStep(nextStep);
   };
 
   const requestedServiceCategories = useMemo(() => {
@@ -502,30 +613,53 @@ export function ReportingDemoView() {
             <span>{t.nav.report}</span>
             <span aria-live="polite">{currentProgressLabel}</span>
           </div>
-          <nav aria-label={currentProgressLabel} className="mt-3">
-            <ol className="grid grid-cols-6 gap-1.5 sm:gap-2">
+          <nav
+            aria-label={currentProgressLabel}
+            className="journey-progress relative mt-5 px-1"
+          >
+            <div aria-hidden="true" className="journey-progress__track">
+              <div
+                className="journey-progress__fill"
+                style={{ width: `${((step - 1) / 5) * 100}%` }}
+              />
+            </div>
+            <ol className="relative z-10 grid grid-cols-6">
               {t.report.steps.map((label, index) => {
                 const stage = index + 1;
                 const isCurrent = stage === step;
                 const isComplete = stage < step;
                 return (
-                  <li
-                    key={label}
-                    aria-current={isCurrent ? "step" : undefined}
-                    title={label}
-                    className={`h-1.5 rounded-full ${
-                      isCurrent || isComplete ? "bg-plum" : "bg-lavender"
-                    }`}
-                  />
+                  <li key={label} className="flex min-w-0 flex-col items-center text-center">
+                    <span
+                      aria-current={isCurrent ? "step" : undefined}
+                      title={label}
+                      className={`flex h-6 w-6 items-center justify-center rounded-full border text-[10px] font-bold transition-all duration-300 sm:h-7 sm:w-7 sm:text-xs ${
+                        isCurrent
+                          ? "report-step-indicator--current border-plum bg-plum text-white"
+                          : isComplete
+                            ? "border-plum bg-white text-plum"
+                            : "border-border bg-white text-ink-muted"
+                      }`}
+                    >
+                      {isComplete ? <Check className="h-3.5 w-3.5" /> : stage}
+                    </span>
+                    <span className={`mt-2 hidden max-w-full truncate text-[10px] sm:block ${
+                      isCurrent ? "font-semibold text-plum" : "text-ink-muted"
+                    }`}>
+                      {label}
+                    </span>
+                  </li>
                 );
               })}
             </ol>
           </nav>
-          <span className="sr-only">{t.report.steps[step - 1]}</span>
+          <p className="mt-2 text-right text-[11px] font-medium text-ink-muted sm:hidden">
+            {t.report.steps[step - 1]}
+          </p>
         </div>
 
         {step === 1 && (
-          <div className="mx-auto max-w-xl rounded-3xl border border-border bg-surface/60 p-6 sm:p-10">
+          <div key={step} className="report-step-enter mx-auto max-w-xl rounded-3xl border border-border bg-surface/60 p-6 sm:p-10">
             <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-lavender text-plum">
               <HeartHandshake className="h-6 w-6" aria-hidden="true" />
             </div>
@@ -541,7 +675,7 @@ export function ReportingDemoView() {
             </p>
             <button
               type="button"
-              onClick={() => setStep(2)}
+              onClick={() => moveToStep(2)}
               className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-plum px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
             >
               {t.report.categoryQuestion}
@@ -551,7 +685,7 @@ export function ReportingDemoView() {
         )}
 
         {step === 2 && (
-          <div>
+          <div key={step} className="report-step-enter">
             <h1 className="font-serif text-3xl text-plum sm:text-4xl">
               {t.report.categoryQuestion}
             </h1>
@@ -567,6 +701,7 @@ export function ReportingDemoView() {
                     selected={selectedCategories.includes(category)}
                     onClick={() => toggleCategory(category)}
                     description={copy.description}
+                    icon={INCIDENT_ICONS[category]}
                     className="min-h-24"
                   >
                     {copy.label}
@@ -602,7 +737,7 @@ export function ReportingDemoView() {
               backLabel={t.report.back}
               continueLabel={t.report.next}
               cancelLabel={t.report.cancel}
-              onBack={() => setStep(1)}
+              onBack={() => moveToStep(1)}
               onCancel={cancelAndClear}
               onContinue={() =>
                 continueFrom(
@@ -616,7 +751,7 @@ export function ReportingDemoView() {
         )}
 
         {step === 3 && (
-          <div>
+          <div key={step} className="report-step-enter">
             <h1 className="font-serif text-3xl text-plum sm:text-4xl">
               {t.report.timeQuestion}
             </h1>
@@ -627,11 +762,13 @@ export function ReportingDemoView() {
                   <ChoiceButton
                     key={timeframe}
                     selected={values.incidentTimeframe === timeframe}
+                    icon={TIMEFRAME_ICONS[timeframe]}
                     onClick={() => {
                       form.setValue("incidentTimeframe", timeframe, {
                         shouldDirty: true,
                       });
                       form.clearErrors("incidentTimeframe");
+                      focusSafetyQuestion();
                     }}
                   >
                     {t.report.timeframes[timeframe]}
@@ -645,18 +782,26 @@ export function ReportingDemoView() {
               )}
             </div>
 
-            <div className="mt-7">
+            <div ref={safetyQuestionRef} className="mt-7 scroll-mt-24">
               <h2 className="text-base font-semibold text-ink">{t.report.safetyQuestion}</h2>
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 {SAFETY_STATUSES.map((status) => (
                   <ChoiceButton
                     key={status}
                     selected={values.safetyStatus === status}
+                    icon={SAFETY_ICONS[status]}
                     onClick={() => {
                       form.setValue("safetyStatus", status, {
                         shouldDirty: true,
                       });
-                      form.clearErrors("safetyStatus");
+                      if (
+                        validateStep(reportSafetyStepSchema, [
+                          "incidentTimeframe",
+                          "safetyStatus",
+                        ])
+                      ) {
+                        autoAdvanceToStep(4, status === "need_help" ? 420 : 240);
+                      }
                     }}
                   >
                     {t.report.safetyOptions[status]}
@@ -685,7 +830,7 @@ export function ReportingDemoView() {
                       type="button"
                       onClick={() => {
                         setDirectoryStatus("loading");
-                        setStep(6);
+                        moveToStep(6);
                       }}
                       className="mt-3 text-sm font-semibold text-plum underline underline-offset-2"
                     >
@@ -700,7 +845,7 @@ export function ReportingDemoView() {
               backLabel={t.report.back}
               continueLabel={t.report.next}
               cancelLabel={t.report.cancel}
-              onBack={() => setStep(2)}
+              onBack={() => moveToStep(2)}
               onCancel={cancelAndClear}
               onContinue={() =>
                 continueFrom(
@@ -714,7 +859,7 @@ export function ReportingDemoView() {
         )}
 
         {step === 4 && (
-          <div>
+          <div key={step} className="report-step-enter">
             <h1 className="font-serif text-3xl text-plum sm:text-4xl">
               {t.report.supportQuestion}
             </h1>
@@ -725,6 +870,7 @@ export function ReportingDemoView() {
                   key={need}
                   selected={selectedNeeds.includes(need)}
                   onClick={() => toggleSupportNeed(need)}
+                  icon={SUPPORT_ICONS[need]}
                 >
                   {t.report.supportOptions[need]}
                 </IconChoice>
@@ -745,11 +891,20 @@ export function ReportingDemoView() {
                     <ChoiceButton
                       key={need}
                       selected={values.guidedNeed === need}
+                      icon={SUPPORT_ICONS[need]}
                       onClick={() => {
                         form.setValue("guidedNeed", need, {
                           shouldDirty: true,
                         });
-                        form.clearErrors("guidedNeed");
+                        if (
+                          validateStep(reportSupportStepSchema, [
+                            "supportNeeds",
+                            "guidedNeed",
+                            "photoDescription",
+                          ])
+                        ) {
+                          autoAdvanceToStep(5);
+                        }
                       }}
                     >
                       {t.report.guidedOptions[need]}
@@ -906,7 +1061,7 @@ export function ReportingDemoView() {
               backLabel={t.report.back}
               continueLabel={t.report.next}
               cancelLabel={t.report.cancel}
-              onBack={() => setStep(3)}
+              onBack={() => moveToStep(3)}
               onCancel={cancelAndClear}
               onContinue={() =>
                 continueFrom(
@@ -920,28 +1075,31 @@ export function ReportingDemoView() {
         )}
 
         {step === 5 && (
-          <div>
+          <div key={step} className="report-step-enter">
             <h1 className="font-serif text-3xl text-plum sm:text-4xl">
               {t.report.reviewTitle}
             </h1>
-            <div className="mt-5 divide-y divide-border rounded-2xl border border-border bg-white px-4 sm:px-6">
+            <dl className="mt-5 grid gap-3 sm:grid-cols-2">
               <ReviewRow
                 label={t.report.reviewCategory}
                 value={selectedCategories.map((category) => t.report.categories[category].label).join(", ")}
                 editLabel={t.report.edit}
-                onEdit={() => setStep(2)}
+                icon={FileText}
+                onEdit={() => moveToStep(2)}
               />
               <ReviewRow
                 label={t.report.reviewWhen}
                 value={t.report.timeframes[values.incidentTimeframe as IncidentTimeframe]}
                 editLabel={t.report.edit}
-                onEdit={() => setStep(3)}
+                icon={CalendarDays}
+                onEdit={() => moveToStep(3)}
               />
               <ReviewRow
                 label={t.report.reviewSafety}
                 value={t.report.safetyOptions[values.safetyStatus as SafetyStatus]}
                 editLabel={t.report.edit}
-                onEdit={() => setStep(3)}
+                icon={ShieldCheck}
+                onEdit={() => moveToStep(3)}
               />
               <ReviewRow
                 label={t.report.reviewSupport}
@@ -951,28 +1109,32 @@ export function ReportingDemoView() {
                     : selectedNeeds.map((need) => t.report.supportOptions[need]).join(", ")
                 }
                 editLabel={t.report.edit}
-                onEdit={() => setStep(4)}
+                icon={HeartHandshake}
+                onEdit={() => moveToStep(4)}
               />
               {values.region !== "prefer_not" && (
                 <ReviewRow
                   label={t.report.reviewRegion}
                   value={values.region ?? ""}
                   editLabel={t.report.edit}
-                  onEdit={() => setStep(4)}
+                  icon={MapPin}
+                  onEdit={() => moveToStep(4)}
                 />
               )}
               <ReviewRow
                 label={t.report.reviewLanguage}
                 value={languageName}
                 editLabel={t.report.edit}
-                onEdit={() => setStep(4)}
+                icon={Languages}
+                onEdit={() => moveToStep(4)}
               />
               {values.note && (
                 <ReviewRow
                   label={t.report.reviewNote}
                   value={values.note}
                   editLabel={t.report.edit}
-                  onEdit={() => setStep(2)}
+                  icon={FileText}
+                  onEdit={() => moveToStep(2)}
                 />
               )}
               {(photoUrl || voiceUrl) && (
@@ -983,30 +1145,31 @@ export function ReportingDemoView() {
                     voiceUrl ? t.report.voiceLabel : "",
                   ].filter(Boolean).join(", ")}
                   editLabel={t.report.edit}
-                  onEdit={() => setStep(4)}
+                  icon={CheckCircle2}
+                  onEdit={() => moveToStep(4)}
                 />
               )}
-            </div>
-            <div className="mt-5 rounded-2xl border border-border bg-surface/60 p-4 text-sm leading-relaxed text-ink">
-              <Info className="mr-2 inline h-4 w-4 text-plum" aria-hidden="true" />
-              {t.report.noSubmissionNotice}
+            </dl>
+            <div className="mt-4 flex items-start gap-3 rounded-2xl border border-plum/20 bg-lavender/60 p-4 text-sm leading-relaxed text-ink">
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-plum" aria-hidden="true" />
+              <p>{t.report.noSubmissionNotice}</p>
             </div>
             <StepControls
               backLabel={t.report.back}
               continueLabel={t.report.seeSupport}
               cancelLabel={t.report.cancel}
-              onBack={() => setStep(4)}
+              onBack={() => moveToStep(4)}
               onCancel={cancelAndClear}
               onContinue={() => {
                 setDirectoryStatus("loading");
-                setStep(6);
+                moveToStep(6);
               }}
             />
           </div>
         )}
 
         {step === 6 && (
-          <div>
+          <div key={step} className="report-step-enter">
             <div className="flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lavender text-plum">
                 <HeartHandshake className="h-5 w-5" aria-hidden="true" />
@@ -1022,18 +1185,39 @@ export function ReportingDemoView() {
             </div>
 
             {values.safetyStatus === "need_help" && (
-              <p className="mt-5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
-                <ShieldAlert className="mr-2 inline h-4 w-4" aria-hidden="true" />
-                {t.report.urgentNextStep}
-              </p>
+              <article className="mt-5 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950 shadow-sm">
+                <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                <div>
+                  <h2 className="font-semibold">{t.report.safetyAlertTitle}</h2>
+                  <p className="mt-1 text-sm leading-relaxed">{t.report.urgentNextStep}</p>
+                </div>
+              </article>
             )}
 
-            <p className="mt-5 rounded-2xl border border-border bg-surface/60 p-4 text-sm leading-relaxed text-ink">
-              {t.report.generalNextSteps}{" "}
-              <a href="/learn" className="font-semibold text-plum underline underline-offset-2">
-                {t.report.learnMore}
-              </a>
-            </p>
+            <article className="mt-5 flex items-start gap-3 rounded-2xl border border-border bg-surface/60 p-5">
+              <Compass className="mt-0.5 h-5 w-5 shrink-0 text-plum" aria-hidden="true" />
+              <div>
+                <h2 className="text-sm font-semibold text-ink">{t.report.generalNextSteps}</h2>
+                <a href="/learn" className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-plum underline underline-offset-2">
+                  {t.report.learnMore}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+
+            <article className="mt-4 rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-5">
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-sage" aria-hidden="true" />
+                <div>
+                  <h2 className="text-sm font-semibold text-ink">{t.report.reviewSupport}</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                    {selectedNeeds.includes("unsure") && values.guidedNeed
+                      ? t.report.guidedOptions[values.guidedNeed]
+                      : selectedNeeds.map((need) => t.report.supportOptions[need]).join(", ")}
+                  </p>
+                </div>
+              </div>
+            </article>
 
             {(directoryStatus === "idle" || directoryStatus === "loading") && (
               <p className="mt-5 rounded-2xl bg-surface/50 p-5 text-sm text-ink-muted" role="status">
@@ -1080,7 +1264,7 @@ export function ReportingDemoView() {
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
-                onClick={() => setStep(5)}
+                onClick={() => moveToStep(5)}
                 className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-plum"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -1106,23 +1290,29 @@ function ChoiceButton({
   selected,
   onClick,
   children,
+  icon,
 }: {
   selected: boolean;
   onClick: () => void;
   children: React.ReactNode;
+  icon?: LucideIcon;
 }) {
+  const Icon = icon;
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`flex min-h-12 items-center justify-center rounded-xl border px-3 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum ${
+      className={`flex min-h-12 items-center justify-center rounded-xl border px-3 py-3 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum ${
         selected
-          ? "border-plum bg-lavender text-plum"
-          : "border-border bg-white text-ink hover:border-plum/45 hover:bg-surface"
+          ? "report-choice--selected border-plum bg-lavender text-plum shadow-sm"
+          : "border-border bg-white text-ink hover:-translate-y-0.5 hover:border-plum/45 hover:bg-surface hover:shadow-sm"
       }`}
     >
-      {children}
+      <span className="flex items-center justify-center gap-2">
+        {Icon && <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />}
+        {children}
+      </span>
     </button>
   );
 }
@@ -1143,7 +1333,10 @@ function StepControls({
   onCancel: () => void;
 }) {
   return (
-    <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+    <div
+      className="sticky bottom-0 z-20 -mx-5 mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-white/95 px-5 py-3 backdrop-blur sm:static sm:mx-0 sm:mt-7 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none"
+      style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+    >
       <div className="flex gap-2">
         <button
           type="button"
@@ -1178,22 +1371,31 @@ function ReviewRow({
   value,
   editLabel,
   onEdit,
+  icon,
 }: {
   label: string;
   value: string;
   editLabel: string;
   onEdit: () => void;
+  icon: LucideIcon;
 }) {
+  const Icon = icon;
   return (
-    <div className="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between">
-      <div className="min-w-0">
-        <dt className="text-xs font-semibold text-ink-muted">{label}</dt>
-        <dd className="mt-1 break-words text-sm text-ink">{value}</dd>
+    <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-white p-4 shadow-sm transition-colors hover:border-plum/30 sm:p-5">
+      <div className="flex items-start gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-lavender text-plum">
+          <Icon className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <dt className="text-xs font-semibold text-ink-muted">{label}</dt>
+          <dd className="mt-1 break-words text-sm font-medium leading-relaxed text-ink">{value}</dd>
+        </div>
       </div>
       <button
         type="button"
         onClick={onEdit}
-        className="shrink-0 self-start text-sm font-semibold text-plum underline underline-offset-2"
+        aria-label={`${editLabel} ${label}`}
+        className="min-h-9 self-start rounded-lg px-2 text-sm font-semibold text-plum underline underline-offset-2 hover:bg-lavender"
       >
         {editLabel}
       </button>
@@ -1225,9 +1427,11 @@ function ServiceRecommendation({
     : "";
 
   return (
-    <article className="rounded-2xl border border-border bg-white p-5 shadow-sm">
+    <article className="rounded-3xl border border-border bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
       <div className="flex items-start gap-3">
-        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-sage" aria-hidden="true" />
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lavender text-sage">
+          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+        </span>
         <div className="min-w-0">
           <h2 className="text-lg font-semibold text-plum">{name}</h2>
           <p className="mt-1 text-sm leading-relaxed text-ink-muted">{description}</p>
@@ -1235,39 +1439,41 @@ function ServiceRecommendation({
       </div>
 
       {servicesOffered.length > 0 && (
-        <div className="mt-4">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+        <section className="mt-4 rounded-2xl border border-border bg-surface/50 p-4">
+          <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+            <HeartHandshake className="h-4 w-4 text-plum" aria-hidden="true" />
             {labels.serviceProvided}
           </h3>
-          <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-ink">
+          <ul className="mt-3 space-y-2 text-sm text-ink">
             {servicesOffered.map((item) => <li key={item}>{item}</li>)}
           </ul>
-        </div>
+        </section>
       )}
 
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-        <div>
+        <div className="rounded-2xl border border-border p-4">
           <dt className="font-semibold text-ink-muted">{labels.location}</dt>
           <dd className="mt-1 flex items-start gap-1.5 text-ink">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             {verifiedLocation || labels.locationNotVerified}
           </dd>
         </div>
-        <div>
+        <div className="rounded-2xl border border-plum/20 bg-lavender/50 p-4">
           <dt className="font-semibold text-ink-muted">{labels.contact}</dt>
-          <dd className="mt-1 text-ink">
+          <dd className="mt-2 text-ink">
             {service.contactVerified && service.phone ? (
-              <a href={`tel:${service.phone}`} className="font-semibold text-plum underline underline-offset-2">
+              <a href={`tel:${service.phone}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg text-xl font-bold tracking-wide text-plum underline underline-offset-2">
+                <Phone className="h-5 w-5" aria-hidden="true" />
                 {service.phone}
               </a>
             ) : service.contactVerified && service.officialChannel ? (
-              service.officialChannel
+              <span className="font-semibold text-ink">{service.officialChannel}</span>
             ) : (
-              labels.contactNotVerified
+              <span className="text-sm text-ink-muted">{labels.contactNotVerified}</span>
             )}
           </dd>
         </div>
-        <div>
+        <div className="rounded-2xl border border-border p-4">
           <dt className="font-semibold text-ink-muted">{labels.hours}</dt>
           <dd className="mt-1 flex items-start gap-1.5 text-ink">
             <Clock3 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -1276,7 +1482,7 @@ function ServiceRecommendation({
               : labels.hoursNotVerified}
           </dd>
         </div>
-        <div>
+        <div className="rounded-2xl border border-border p-4">
           <dt className="font-semibold text-ink-muted">{labels.eligibility}</dt>
           <dd className="mt-1 text-ink">{service.eligibility}</dd>
         </div>
@@ -1288,8 +1494,9 @@ function ServiceRecommendation({
             href={service.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-plum underline underline-offset-2"
+            className="inline-flex min-h-9 items-center gap-1 font-semibold text-plum underline underline-offset-2"
           >
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             {labels.officialWebsite}
           </a>
         )}
@@ -1297,8 +1504,9 @@ function ServiceRecommendation({
           href={service.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-plum underline underline-offset-2"
+          className="inline-flex min-h-9 items-center gap-1 font-semibold text-plum underline underline-offset-2"
         >
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           {labels.source}: {service.sourceName}
         </a>
         <span className="text-ink-muted">

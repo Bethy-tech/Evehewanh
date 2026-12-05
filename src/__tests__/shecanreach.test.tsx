@@ -526,7 +526,7 @@ describe("Guided reporting", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Medical support" }));
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    fireEvent.click(screen.getAllByRole("button", { name: "Edit" })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /^Edit / })[0]);
     expect(
       screen.getByRole("button", { name: /Physical violence/ }).getAttribute("aria-pressed")
     ).toBe("true");
@@ -575,6 +575,29 @@ describe("Guided reporting", () => {
     expect(await screen.findByRole("heading", { name: "Support and next steps" })).toBeTruthy();
   });
 
+  it("keeps multi-select choices on their step and auto-advances after a validated safety choice", async () => {
+    render(
+      <AppProvider>
+        <ReportingDemoView />
+      </AppProvider>
+    );
+    await screen.findByRole("heading", { name: "You're not alone." });
+
+    fireEvent.click(screen.getByRole("button", { name: /What happened to you/ }));
+    const category = screen.getByRole("button", { name: /Physical violence/ });
+    fireEvent.click(category);
+    expect(screen.getByRole("heading", { name: /What happened to you/ })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    fireEvent.click(screen.getByRole("button", { name: "Today" }));
+    fireEvent.click(screen.getByRole("button", { name: "Yes, I'm safe." }));
+    await screen.findByRole("heading", { name: /What kind of support/ });
+
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByRole("button", { name: "Today" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: "Yes, I'm safe." }).getAttribute("aria-pressed")).toBe("true");
+  });
+
   it("shows the short guided support choices when the user is unsure", async () => {
     render(
       <AppProvider>
@@ -593,9 +616,8 @@ describe("Guided reporting", () => {
 
     expect(screen.getByText("What would feel most helpful right now?")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Understand my legal options" }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     expect(
-      screen.getByText(/I'm not sure. Guide me. — Understand my legal options/)
+      await screen.findByText(/I'm not sure. Guide me. — Understand my legal options/)
     ).toBeTruthy();
   });
 });

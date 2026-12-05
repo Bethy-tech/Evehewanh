@@ -120,12 +120,56 @@ function WeatherIcon({
   icon: "sun" | "cloud-sun" | "cloud" | "rain";
   className?: string;
 }) {
-  if (icon === "sun") return <Sun className={cn(className, "text-amber-500")} aria-hidden="true" />;
+  if (icon === "sun") return <Sun className={cn(className, "text-amber-200")} aria-hidden="true" />;
   if (icon === "cloud-sun")
-    return <CloudSun className={cn(className, "text-sky-600")} aria-hidden="true" />;
+    return <CloudSun className={cn(className, "text-sky-100")} aria-hidden="true" />;
   if (icon === "rain")
-    return <CloudRain className={cn(className, "text-sky-700")} aria-hidden="true" />;
-  return <Cloud className={cn(className, "text-slate-500")} aria-hidden="true" />;
+    return <CloudRain className={cn(className, "text-sky-100")} aria-hidden="true" />;
+  return <Cloud className={cn(className, "text-slate-100")} aria-hidden="true" />;
+}
+
+function WeatherDetail({
+  icon,
+  label,
+  value,
+  progress,
+  tint,
+}: {
+  icon: ReactNode;
+  label: string;
+  value: string;
+  progress?: number;
+  tint: string;
+}) {
+  const normalizedProgress = Math.max(0, Math.min(100, progress ?? 0));
+  const indicatorStyle = progress === undefined
+    ? undefined
+    : {
+        background: `conic-gradient(rgba(255,255,255,.88) ${normalizedProgress}%, rgba(255,255,255,.15) 0)`,
+      };
+
+  return (
+    <article className="weather-glass flex min-w-0 flex-col items-center justify-between gap-3 rounded-2xl p-3 text-center sm:p-4 lg:flex-row lg:text-left">
+      <div className="flex flex-col items-center gap-2 lg:flex-row">
+        <span className={cn("flex h-9 w-9 items-center justify-center rounded-full bg-white/10", tint)}>
+          {icon}
+        </span>
+        <div className="min-w-0">
+          <p className="text-[10px] text-white/60 sm:text-xs">{label}</p>
+          <p className="mt-0.5 break-words text-xs font-semibold text-white sm:text-sm">{value}</p>
+        </div>
+      </div>
+      {indicatorStyle && (
+        <span
+          aria-hidden="true"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-[3px]"
+          style={indicatorStyle}
+        >
+          <span className="h-full w-full rounded-full border border-white/15 bg-[#183a57]" />
+        </span>
+      )}
+    </article>
+  );
 }
 
 export function WeatherDisguiseGate({ children }: { children: ReactNode }) {
@@ -159,6 +203,13 @@ export function WeatherDisguiseGate({ children }: { children: ReactNode }) {
   );
 
   const city = ETHIOPIA_WEATHER[cityIndex];
+  const isWarmWeather = /warm|clear|sunny/i.test(city.condition);
+  const uvValue = Number(city.uvIndex.match(/\d+/)?.[0] ?? 0);
+  const temperatureRange = Math.max(1, city.highC - city.lowC);
+  const temperaturePosition = Math.max(
+    0,
+    Math.min(100, ((city.tempC - city.lowC) / temperatureRange) * 100)
+  );
 
   // Use one pointer path for mouse and touch so browser-specific dblclick behavior cannot diverge.
   useEffect(() => {
@@ -294,11 +345,14 @@ export function WeatherDisguiseGate({ children }: { children: ReactNode }) {
   if (!hydrated || isWeatherDisguised) {
     // Render weather on the server and until hydration is complete. EVE children
     // must not be included in initial HTML or remain visible after refresh.
-  return (
-    <div
-      className="min-h-screen bg-gradient-to-b from-[#E8F2FC] via-[#F2F7FC] to-[#FFFFFF] px-4 py-6 text-[#1A2633] select-none sm:py-10"
-    >
-      <div className="mx-auto max-w-xl space-y-4">
+    return (
+      <div
+        data-weather-tone={isWarmWeather ? "warm" : "cool"}
+        className="weather-disguise min-h-screen px-4 py-5 text-white sm:px-7 sm:py-8"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-28 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-sky-300/10 blur-3xl" />
+        <div className="relative mx-auto max-w-5xl">
         <button
           type="button"
           onClick={() => {
@@ -312,111 +366,166 @@ export function WeatherDisguiseGate({ children }: { children: ReactNode }) {
           <KeyRound className="h-4 w-4" aria-hidden="true" />
           Private access
         </button>
-        {/* City switcher */}
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {ETHIOPIA_WEATHER.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={(ev) => {
-                ev.stopPropagation();
-                setCityIndex(idx);
-              }}
-              className={cn(
-                "rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
-                idx === cityIndex
-                  ? "bg-[#2A6BB3] text-white shadow-xs"
-                  : "border border-[#D5E2EE] bg-white/80 text-[#54667A] hover:bg-white"
-              )}
+          <header className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
+                <CloudSun className="h-6 w-6 text-sky-100" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold tracking-wide text-white">Weather</p>
+                <p className="text-[11px] text-white/65">Ethiopia · Sample forecast</p>
+              </div>
+            </div>
+
+            <div
+              aria-label="Choose sample city"
+              className="weather-glass flex w-full gap-1 overflow-x-auto rounded-full p-1 sm:w-auto"
             >
-              {item.name}
-            </button>
-          ))}
-        </div>
+              {ETHIOPIA_WEATHER.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={idx === cityIndex}
+                  onClick={(ev) => {
+                    ev.stopPropagation();
+                    setCityIndex(idx);
+                  }}
+                  className={cn(
+                    "min-h-10 shrink-0 rounded-full px-4 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+                    idx === cityIndex
+                      ? "bg-white text-[#173653] shadow-sm"
+                      : "text-white/75 hover:bg-white/10 hover:text-white"
+                  )}
+                >
+                  {item.name}
+                </button>
+              ))}
+            </div>
+          </header>
 
-        {/* Hero Weather Card */}
-        <div className="rounded-3xl border border-[#DAE5F0] bg-white p-7 text-center shadow-sm sm:p-9">
-          <div className="inline-flex items-center gap-1.5 text-[#2A6BB3]">
-            <MapPin className="h-4 w-4" aria-hidden="true" />
-            <h1 className="text-xl font-bold tracking-tight text-[#1A2633]">{city.name}</h1>
-          </div>
-          <p className="mt-1 text-xs text-[#647589]">
-            Today&apos;s Weather Overview &bull; Sample forecast data
-          </p>
-
-          <div className="my-5 flex items-center justify-center gap-4">
-            <WeatherIcon icon="cloud-sun" className="h-14 w-14" />
-            <span className="text-6xl font-light tracking-tight text-[#1A2633]">
-              {city.tempC}°
-            </span>
-          </div>
-
-          <p className="text-base font-semibold text-[#1A2633]">{city.condition}</p>
-          <p className="mt-1 text-xs text-[#647589]">
-            H: {city.highC}° &bull; L: {city.lowC}° &bull; Feels like {city.feelsLikeC}°
-          </p>
-        </div>
-
-        {/* Metrics */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="flex flex-col items-center rounded-2xl border border-[#DAE5F0] bg-white p-4 shadow-2xs">
-            <Droplets className="h-4 w-4 text-[#2A6BB3]" aria-hidden="true" />
-            <span className="mt-1.5 text-sm font-bold text-[#1A2633]">{city.humidityPct}%</span>
-            <span className="text-[11px] text-[#647589]">Humidity</span>
-          </div>
-          <div className="flex flex-col items-center rounded-2xl border border-[#DAE5F0] bg-white p-4 shadow-2xs">
-            <Wind className="h-4 w-4 text-[#2A6BB3]" aria-hidden="true" />
-            <span className="mt-1.5 text-sm font-bold text-[#1A2633]">{city.windKmh} km/h</span>
-            <span className="text-[11px] text-[#647589]">Wind</span>
-          </div>
-          <div className="flex flex-col items-center rounded-2xl border border-[#DAE5F0] bg-white p-4 shadow-2xs">
-            <Sun className="h-4 w-4 text-amber-500" aria-hidden="true" />
-            <span className="mt-1.5 text-sm font-bold text-[#1A2633]">{city.uvIndex}</span>
-            <span className="text-[11px] text-[#647589]">UV Index</span>
-          </div>
-        </div>
-
-        {/* Hourly Forecast */}
-        <div className="rounded-2xl border border-[#DAE5F0] bg-white p-5 shadow-2xs">
-          <p className="mb-4 text-xs font-bold uppercase tracking-wider text-[#647589]">
-            Hourly Forecast
-          </p>
-          <div className="grid grid-cols-5 gap-2 text-center">
-            {city.hourly.map((slot) => (
-              <div key={slot.time} className="flex flex-col items-center gap-2">
-                <span className="text-xs text-[#647589]">{slot.time}</span>
-                <WeatherIcon icon={slot.icon} className="h-5 w-5" />
-                <span className="text-sm font-semibold text-[#1A2633]">{slot.tempC}°</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 5-Day Forecast */}
-        <div className="rounded-2xl border border-[#DAE5F0] bg-white p-5 shadow-2xs">
-          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#647589]">
-            5-Day General Forecast
-          </p>
-          <div className="divide-y divide-[#EEF3F8]">
-            {city.weekly.map((day) => (
-              <div key={day.day} className="flex items-center justify-between py-2.5 text-sm">
-                <span className="w-24 font-semibold text-[#1A2633]">{day.day}</span>
-                <div className="flex flex-1 items-center gap-2 text-[#5D6E82]">
-                  <WeatherIcon icon={day.icon} className="h-4 w-4" />
-                  <span className="text-xs">{day.condition}</span>
+          <main className="mt-6 grid gap-4 lg:grid-cols-[1.4fr_0.8fr]">
+            <section className="weather-hero relative min-h-[330px] overflow-hidden rounded-[2rem] p-6 sm:min-h-[390px] sm:p-9">
+              <div aria-hidden="true" className="absolute -right-10 -top-14 h-64 w-64 rounded-full border border-white/10 bg-white/5" />
+              <div aria-hidden="true" className="absolute right-8 top-2 h-48 w-48 rounded-full border border-white/10" />
+              <div className="relative flex h-full min-h-[278px] flex-col justify-between sm:min-h-[314px]">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/90">
+                      <MapPin className="h-4 w-4" aria-hidden="true" />
+                      {city.name}
+                    </p>
+                    <p className="mt-1 text-xs text-white/65">Sample conditions · Not live weather</p>
+                  </div>
+                  <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80">
+                    Today
+                  </span>
                 </div>
-                <span className="font-semibold text-[#1A2633]">
-                  {day.highC}° / {day.lowC}°
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
 
-        <p className="pt-2 text-center text-[11px] text-[#7B8B9D]">
-          Static demo forecast &bull; Not live weather
-        </p>
-      </div>
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-6xl font-light leading-none tracking-[-0.06em] sm:text-8xl">
+                      {city.tempC}
+                      <span className="ml-1 align-top text-4xl sm:text-5xl">°</span>
+                    </p>
+                    <p className="mt-3 text-lg font-semibold text-white sm:text-xl">{city.condition}</p>
+                    <p className="mt-1 text-sm text-white/70">Feels like {city.feelsLikeC}°</p>
+                  </div>
+                  <div className="weather-icon-drift relative mr-1 flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-white/10 shadow-[0_0_70px_rgba(255,255,255,0.12)] sm:mr-5 sm:h-40 sm:w-40">
+                    <div className="absolute inset-2 rounded-full border border-white/15" />
+                    <WeatherIcon
+                      icon={city.hourly[0].icon}
+                      className="h-16 w-16 text-amber-200 sm:h-24 sm:w-24"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between text-xs text-white/75">
+                    <span>Low {city.lowC}°</span>
+                    <span>High {city.highC}°</span>
+                  </div>
+                  <div className="relative mt-2 h-1.5 rounded-full bg-gradient-to-r from-sky-300/70 via-white/75 to-amber-200/85">
+                    <div
+                      className="absolute top-1/2 h-3 w-3 rounded-full border-2 border-white bg-[#173653] shadow-md"
+                      style={{
+                        left: `${temperaturePosition}%`,
+                        transform: "translate(-50%, -50%)",
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section aria-label="Weather details" className="grid grid-cols-3 gap-3 lg:grid-cols-1">
+              <WeatherDetail
+                icon={<Droplets className="h-4 w-4" aria-hidden="true" />}
+                label="Humidity"
+                value={`${city.humidityPct}%`}
+                progress={city.humidityPct}
+                tint="text-sky-200"
+              />
+              <WeatherDetail
+                icon={<Wind className="h-4 w-4" aria-hidden="true" />}
+                label="Wind"
+                value={`${city.windKmh} km/h`}
+                tint="text-cyan-100"
+              />
+              <WeatherDetail
+                icon={<Sun className="h-4 w-4" aria-hidden="true" />}
+                label="UV index"
+                value={city.uvIndex}
+                progress={Math.min(uvValue * 10, 100)}
+                tint="text-amber-200"
+              />
+            </section>
+          </main>
+
+          <section aria-labelledby="hourly-title" className="weather-glass mt-4 rounded-[1.75rem] p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="hourly-title" className="text-sm font-semibold tracking-wide text-white">Hourly forecast</h2>
+              <span className="text-[10px] uppercase tracking-[0.14em] text-white/55">Sample data</span>
+            </div>
+            <div className="weather-forecast-scroll mt-4 flex gap-3 overflow-x-auto pb-1">
+              {city.hourly.map((slot) => (
+                <div
+                  key={slot.time}
+                  className="weather-forecast-card flex min-w-[72px] flex-col items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3"
+                >
+                  <span className="text-xs text-white/65">{slot.time}</span>
+                  <WeatherIcon icon={slot.icon} className="h-6 w-6" />
+                  <span className="text-sm font-semibold text-white">{slot.tempC}°</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section aria-labelledby="weekly-title" className="weather-glass mt-4 rounded-[1.75rem] p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="weekly-title" className="text-sm font-semibold tracking-wide text-white">5-day forecast</h2>
+              <span className="text-xs text-white/55">High / low</span>
+            </div>
+            <div className="weather-forecast-scroll mt-4 flex gap-3 overflow-x-auto pb-1">
+              {city.weekly.map((day) => (
+                <article
+                  key={day.day}
+                  className="weather-forecast-card min-w-[150px] flex-1 rounded-2xl border border-white/10 bg-white/[0.06] p-4"
+                >
+                  <p className="text-xs font-semibold text-white/85">{day.day}</p>
+                  <WeatherIcon icon={day.icon} className="my-4 h-6 w-6" />
+                  <p className="min-h-8 text-[11px] leading-snug text-white/65">{day.condition}</p>
+                  <p className="mt-2 text-sm font-semibold text-white">
+                    {day.highC}° <span className="font-normal text-white/55">/ {day.lowC}°</span>
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <p className="pb-2 pt-5 text-center text-[11px] text-white/55">
+            Static demo forecast &bull; Not live weather
+          </p>
+        </div>
 
       {/* PIN Access Modal — Opened by double-tapping anywhere on the Weather screen */}
       {pinModalOpen && (
